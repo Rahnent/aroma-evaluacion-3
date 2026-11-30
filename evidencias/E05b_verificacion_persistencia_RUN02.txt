@@ -1,0 +1,30 @@
+﻿Commit: 49c6e2f
+Ejecucion: RUN02
+Verificado: 2026-11-30 17:21:45 -03:00
+
+=== GET /api/orders/1 (red privada) ===
+{"order":{"id":1,"idempotency_key":"RUN02-IDEM-001","client_id":"cliente_1","producto":"capuchino","cantidad":2,"total":6400,"estado":"PAGADO","creado_en":"2026-11-30T20:21:44.887483"}}
+
+=== GET /api/payments/order/1 (red privada) ===
+{"order_id":1,"payments":[{"id":1,"idempotency_key":"RUN02-IDEM-001","order_id":1,"client_id":"cliente_1","monto":6400,"estado":"APROBADO","proveedor":"SANDBOX_LOCAL","creado_en":"2026-11-30T20:21:44.914291"}]}
+
+=== PostgreSQL (aroma_db) ===
+ producto  | stock 
+-----------+-------
+ capuchino |     3
+ espresso  |    20
+ latte     |    15
+(3 rows)
+
+ id | client_id | producto  | cantidad | total  |  estado   
+----+-----------+-----------+----------+--------+-----------
+  1 | cliente_1 | capuchino |        2 |   6400 | PAGADO
+  3 | cliente_1 | capuchino |       99 | 316800 | CANCELADO
+(2 rows)
+
+ id | order_id | monto |  estado  |   proveedor   
+----+----------+-------+----------+---------------
+  1 |        1 |  6400 | APROBADO | SANDBOX_LOCAL
+(1 row)
+
+

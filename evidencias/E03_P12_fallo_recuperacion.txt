@@ -1,12 +1,13 @@
-﻿Ejecucion: RUN03-P12
-Inicio: 2026-11-30 17:15:23 -03:00
-Fin:    2026-11-30 17:15:38 -03:00
+﻿Commit: 49c6e2f
+Ejecucion: RUN03-P12
+Inicio: 2026-11-30 17:21:50 -03:00
+Fin:    2026-11-30 17:22:05 -03:00
 
 
 === PRUEBA P12: FALLO CONTROLADO Y RECUPERACION (orders-service) ===
 1) Deteniendo contenedor orders-service...
-[PASS] P12A - GraphQL rechazo correctamente ante caida de orders-service: Error de agregación: el servicio de pedidos no está disponible. No se puede entregar información incompleta.
-[PASS] P12B - API Gateway devolvio 503 Service Unavailable controlado.
+[PASS] P12A - GraphQL rechazo correctamente ante caida de orders-service: Error de agregación: el servicio de pedidos no está disponible. No se puede entregar información incompleta. (CID=RUN03-P12-FALLO-GQL)
+[PASS] P12B - API Gateway devolvio 503 Service Unavailable controlado con X-Idempotency-Key (CID=RUN03-P12-FALLO-BUY).
 2) Reiniciando contenedor orders-service...
-[PASS] P12C - Recuperacion exitosa en GraphQL tras levantar orders-service.
+[PASS] P12C - Recuperacion exitosa en GraphQL tras levantar orders-service (CID=RUN03-P12-RECUP).
 
