@@ -49,15 +49,35 @@ $ts2Fin = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
 
 Start-Sleep -Seconds 2
 
-Write-Host "Ejecutando RUN03-P12 (fallo y recuperacion, commit $commit)..." -ForegroundColor Cyan
+Write-Host "Ejecutando RUN03-P12 (fallo y recuperacion orders, commit $commit)..." -ForegroundColor Cyan
 $ts3 = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
 $p12 = & ".\tests\test_fallo_recuperacion.ps1" 6>&1 | Out-String
 $ts3Fin = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
 "Commit: $commit`nEjecucion: RUN03-P12`nInicio: $ts3`nFin:    $ts3Fin`n`n" + (Sanitizar $p12) | Set-Content ".\evidencias\E03_P12_fallo_recuperacion.txt" -Encoding UTF8
 
-Write-Host "Exportando logs depurados de microservicios..." -ForegroundColor Cyan
+Write-Host "Exportando logs depurados de RUN01-RUN03..." -ForegroundColor Cyan
 $ts4 = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
 $logs = docker compose logs --tail=350 api-gateway auth-service inventory-service clients-service orders-service payments-service graphql-gateway | Out-String
 "Commit: $commit`nExportado: $ts4`n`n" + (Sanitizar $logs) | Set-Content ".\evidencias\E04_logs_backend_depurados.txt" -Encoding UTF8
 
-Write-Host "`nEvidencias definitivas generadas para commit $commit." -ForegroundColor Green
+Start-Sleep -Seconds 2
+
+Write-Host "Ejecutando RUN04-P13 (pago caido y recuperacion, commit $commit)..." -ForegroundColor Cyan
+$ts5 = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
+$p13a = & ".\tests\test_pago_caido_recuperacion.ps1" -RunId "RUN04" 6>&1 | Out-String
+$ts5Fin = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
+"Commit: $commit`nEjecucion: RUN04-P13`nInicio: $ts5`nFin:    $ts5Fin`n`n" + (Sanitizar $p13a) | Set-Content ".\evidencias\E06_RUN04_P13_pago_caido.txt" -Encoding UTF8
+$logsR4 = docker compose logs --tail=600 api-gateway inventory-service orders-service payments-service | Select-String "RUN04" | ForEach-Object { $_.Line } | Out-String
+"Commit: $commit`nEjecucion: RUN04-P13`nExportado: $ts5Fin`n`n" + (Sanitizar $logsR4) | Set-Content ".\evidencias\E07_logs_RUN04_P13.txt" -Encoding UTF8
+
+Start-Sleep -Seconds 2
+
+Write-Host "Ejecutando RUN05-P13 (repeticion independiente pago caido, commit $commit)..." -ForegroundColor Cyan
+$ts6 = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
+$p13b = & ".\tests\test_pago_caido_recuperacion.ps1" -RunId "RUN05" 6>&1 | Out-String
+$ts6Fin = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
+"Commit: $commit`nEjecucion: RUN05-P13`nInicio: $ts6`nFin:    $ts6Fin`n`n" + (Sanitizar $p13b) | Set-Content ".\evidencias\E06b_RUN05_P13_pago_caido.txt" -Encoding UTF8
+$logsR5 = docker compose logs --tail=600 api-gateway inventory-service orders-service payments-service | Select-String "RUN05" | ForEach-Object { $_.Line } | Out-String
+"Commit: $commit`nEjecucion: RUN05-P13`nExportado: $ts6Fin`n`n" + (Sanitizar $logsR5) | Set-Content ".\evidencias\E07b_logs_RUN05_P13.txt" -Encoding UTF8
+
+Write-Host "`nEvidencias completas (P01-P13) generadas para commit $commit." -ForegroundColor Green
