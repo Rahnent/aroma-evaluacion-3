@@ -1,0 +1,1 @@
+﻿INC-01 - Ejecucion inicial bloqueada (0/11) por entorno Docker apagado. Conservada como linea base historica.

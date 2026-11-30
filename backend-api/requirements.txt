@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+hvac
+requests
+psycopg2-binary

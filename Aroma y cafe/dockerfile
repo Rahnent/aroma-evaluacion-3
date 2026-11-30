@@ -1,0 +1,3 @@
+FROM nginx:alpine
+COPY . /usr/share/nginx/html
+CMD ["sh", "-c", "echo \"========================================\" && echo \"FRONTEND LISTO EN: http://localhost:8080\" && echo \"========================================\" && nginx -g \"daemon off;\""]

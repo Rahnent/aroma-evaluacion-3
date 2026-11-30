@@ -1,0 +1,20 @@
+﻿Fecha/Hora: 2026-11-30 17:07:45 -03:00
+
+
+=== INICIANDO SUITE DE PRUEBAS AROMA Y CAFE ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+[PASS] P01 - Consulta de catalogo (GET /api/inventory/productos) (3 productos)
+[PASS] P02 - Login valido cliente_1 
+[PASS] P03 - Rechazo compra sin sesion (401) (HTTP 401)
+[PASS] P04 - Rechazo sesion expirada (401) (HTTP 401)
+[PASS] P05 - Bloqueo acceso directo a inventory sin secreto (403) (HTTP 403)
+[PASS] P06 - Compra E2E persistente (stock 5 -> 3) (Order #1, stock=3)
+[PASS] P07 - Control de idempotencia ante reintento (duplicado=True)
+[PASS] P08 - Rechazo por stock insuficiente (400) (HTTP 400)
+[PASS] P09 - Agregacion GraphQL autorizada (Clients + Orders) (total=2, PAGADO=1, CANCELADO=1)
+[PASS] P10 - GraphQL bloqueo de recurso ajeno (Acceso denegado: no tienes permiso para consultar recursos de otro cliente.)
+[PASS] P11 - GraphQL rechazo limite de consulta (400) (HTTP 400)
+
+=== RESUMEN: 11 APROBADAS / 0 FALLIDAS ===
+
