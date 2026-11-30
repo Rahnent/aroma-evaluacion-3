@@ -1,0 +1,14 @@
+﻿Commit codigo: 49c6e2f
+Ejecucion: RUN04-P13
+Inicio: 2026-11-30 17:28:33 -03:00
+Fin:    2026-11-30 17:28:49 -03:00
+
+
+=== PRUEBA P13: PAGO CAIDO Y RECUPERACION IDEMPOTENTE (RUN04) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+1) Deteniendo payments-service...
+[PASS] P13A - HTTP 503 controlado, Order #1 estado=PENDIENTE, stock latte=14 (CID=RUN04-P13A)
+2) Reiniciando payments-service y reintentando con la MISMA clave (RUN04-IDEM-P13)...
+[PASS] P13B - Reanudado=True, Order #1 estado=PAGADO, stock latte=14, ordenes=1, pagos=1 (CID=RUN04-P13B)
+
