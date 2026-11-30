@@ -1,12 +1,12 @@
-﻿Commit: 49c6e2f
+﻿Commit: 05e305f
 Ejecucion: RUN02
-Verificado: 2026-11-30 17:21:45 -03:00
+Verificado: 2026-11-30 17:43:49 -03:00
 
 === GET /api/orders/1 (red privada) ===
-{"order":{"id":1,"idempotency_key":"RUN02-IDEM-001","client_id":"cliente_1","producto":"capuchino","cantidad":2,"total":6400,"estado":"PAGADO","creado_en":"2026-11-30T20:21:44.887483"}}
+{"order":{"id":1,"idempotency_key":"RUN02-IDEM-001","client_id":"cliente_1","producto":"capuchino","cantidad":2,"total":6400,"estado":"PAGADO","creado_en":"2026-11-30T20:43:49.523971"}}
 
 === GET /api/payments/order/1 (red privada) ===
-{"order_id":1,"payments":[{"id":1,"idempotency_key":"RUN02-IDEM-001","order_id":1,"client_id":"cliente_1","monto":6400,"estado":"APROBADO","proveedor":"SANDBOX_LOCAL","creado_en":"2026-11-30T20:21:44.914291"}]}
+{"order_id":1,"payments":[{"id":1,"idempotency_key":"RUN02-IDEM-001","order_id":1,"client_id":"cliente_1","monto":6400,"estado":"APROBADO","proveedor":"SANDBOX_LOCAL","creado_en":"2026-11-30T20:43:49.548312"}]}
 
 === PostgreSQL (aroma_db) ===
  producto  | stock 

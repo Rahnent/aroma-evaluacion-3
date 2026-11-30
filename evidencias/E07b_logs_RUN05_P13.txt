@@ -1,8 +1,9 @@
-﻿Commit codigo: 49c6e2f
+﻿Commit: 05e305f
 Ejecucion: RUN05-P13
-Exportado: 2026-11-30 17:35:25 -03:00
+Exportado: 2026-11-30 17:44:46 -03:00
 
 payments-service-1   | 2026-11-30 20:35:22,064 [PAYMENTS-SERVICE] [RUN05-P13B] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+payments-service-1   | 2026-11-30 20:44:43,148 [PAYMENTS-SERVICE] [RUN05-P13B] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
 inventory-service-1  | 2026-11-30 20:35:13,615 [INVENTORY-SERVICE] [RUN05-P13A] Secreto X-Gateway-Secret verificado.
 inventory-service-1  | 2026-11-30 20:35:13,624 [INVENTORY-SERVICE] [RUN05-P13A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
 inventory-service-1  | 2026-11-30 20:35:22,032 [INVENTORY-SERVICE] [RUN05-P13B] Secreto X-Gateway-Secret verificado.
@@ -11,6 +12,10 @@ orders-service-1     | 2026-11-30 20:35:13,610 [ORDERS-SERVICE] [RUN05-P13A] [PE
 orders-service-1     | 2026-11-30 20:35:17,385 [ORDERS-SERVICE] [RUN05-P13A-VERIFY] [PERSISTENCIA-BD] SELECT orders ID=1.
 orders-service-1     | 2026-11-30 20:35:22,029 [ORDERS-SERVICE] [RUN05-P13B] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PENDIENTE). No se duplica.
 orders-service-1     | 2026-11-30 20:35:22,073 [ORDERS-SERVICE] [RUN05-P13B] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+inventory-service-1  | 2026-11-30 20:44:34,540 [INVENTORY-SERVICE] [RUN05-P13A] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-11-30 20:44:34,548 [INVENTORY-SERVICE] [RUN05-P13A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+inventory-service-1  | 2026-11-30 20:44:43,116 [INVENTORY-SERVICE] [RUN05-P13B] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-11-30 20:44:43,122 [INVENTORY-SERVICE] [RUN05-P13B] [IDEMPOTENCIA] Descuento ya aplicado (RUN05-IDEM-P13). No se repite.
 api-gateway-1        | 2026-11-30 20:35:10,453 [API-GATEWAY] [RUN05-P13-LOGIN] POST /api/auth/login
 api-gateway-1        | 2026-11-30 20:35:13,597 [API-GATEWAY] [RUN05-P13A] POST /api/comprar
 api-gateway-1        | 2026-11-30 20:35:13,600 [API-GATEWAY] [RUN05-P13A] Auth aprobó (client_id=cliente_1).
@@ -23,4 +28,20 @@ api-gateway-1        | 2026-11-30 20:35:22,018 [API-GATEWAY] [RUN05-P13B] Solici
 api-gateway-1        | 2026-11-30 20:35:22,020 [API-GATEWAY] [RUN05-P13B] Secreto obtenido desde Vault (valor oculto).
 api-gateway-1        | 2026-11-30 20:35:22,030 [API-GATEWAY] [RUN05-P13B] [RECUPERACION] Orden #1 estaba PENDIENTE; se reanuda el flujo.
 api-gateway-1        | 2026-11-30 20:35:22,074 [API-GATEWAY] [RUN05-P13B] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+orders-service-1     | 2026-11-30 20:44:34,532 [ORDERS-SERVICE] [RUN05-P13A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+orders-service-1     | 2026-11-30 20:44:38,326 [ORDERS-SERVICE] [RUN05-P13A-VERIFY] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-11-30 20:44:43,113 [ORDERS-SERVICE] [RUN05-P13B] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PENDIENTE). No se duplica.
+orders-service-1     | 2026-11-30 20:44:43,157 [ORDERS-SERVICE] [RUN05-P13B] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-11-30 20:44:31,255 [API-GATEWAY] [RUN05-P13-LOGIN] POST /api/auth/login
+api-gateway-1        | 2026-11-30 20:44:34,521 [API-GATEWAY] [RUN05-P13A] POST /api/comprar
+api-gateway-1        | 2026-11-30 20:44:34,523 [API-GATEWAY] [RUN05-P13A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-11-30 20:44:34,523 [API-GATEWAY] [RUN05-P13A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-11-30 20:44:34,525 [API-GATEWAY] [RUN05-P13A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-11-30 20:44:37,131 [API-GATEWAY] [RUN05-P13A] pagos no disponible (http://payments-service:9001/api/payments).
+api-gateway-1        | 2026-11-30 20:44:43,101 [API-GATEWAY] [RUN05-P13B] POST /api/comprar
+api-gateway-1        | 2026-11-30 20:44:43,103 [API-GATEWAY] [RUN05-P13B] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-11-30 20:44:43,103 [API-GATEWAY] [RUN05-P13B] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-11-30 20:44:43,105 [API-GATEWAY] [RUN05-P13B] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-11-30 20:44:43,114 [API-GATEWAY] [RUN05-P13B] [RECUPERACION] Orden #1 estaba PENDIENTE; se reanuda el flujo.
+api-gateway-1        | 2026-11-30 20:44:43,158 [API-GATEWAY] [RUN05-P13B] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
 
