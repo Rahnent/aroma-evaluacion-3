@@ -2,7 +2,7 @@
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 New-Item -ItemType Directory -Force -Path ".\evidencias" | Out-Null
-$commit = (git rev-parse --short HEAD 2>$null)
+$commit = (git rev-parse --short v2-sistema 2>$null)
 if (-not $commit) { $commit = "SIN-COMMIT" }
 
 function Sanitizar($texto) {
@@ -81,3 +81,4 @@ $logsR5 = docker compose logs --tail=600 api-gateway inventory-service orders-se
 "Commit: $commit`nEjecucion: RUN05-P13`nExportado: $ts6Fin`n`n" + (Sanitizar $logsR5) | Set-Content ".\evidencias\E07b_logs_RUN05_P13.txt" -Encoding UTF8
 
 Write-Host "`nEvidencias completas (P01-P13) generadas para commit $commit." -ForegroundColor Green
+

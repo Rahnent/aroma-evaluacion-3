@@ -1,0 +1,2 @@
+﻿Verificacion de integridad de version (49c6e2f -> HEAD)
+Resultado: 0 archivos de codigo fuente modificados fuera de evidencias/, tests/ y scripts/.
