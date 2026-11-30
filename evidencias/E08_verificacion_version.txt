@@ -1,2 +1,4 @@
 ﻿Verificacion de integridad de version (49c6e2f -> HEAD)
+Tag: v2-sistema -> 49c6e2f
+Comando: git diff --stat 49c6e2f HEAD -- . ":(exclude)evidencias" ":(exclude)tests" ":(exclude)scripts"
 Resultado: 0 archivos de codigo fuente modificados fuera de evidencias/, tests/ y scripts/.
