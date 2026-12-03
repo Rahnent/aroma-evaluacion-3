@@ -206,7 +206,9 @@ async function procesarCompra() {
     procesandoCompra = true;
     showModal('Procesando...', 'Enviando orden a través del API Gateway...', 'fa-spinner fa-spin', '#4a332a');
 
-    const resultados = [];
+    const resultados = [];   // compras confirmadas por el servidor
+    const rechazados = [];   // rechazos definitivos (reglas de negocio): reintentar con la misma clave fallaria igual
+    let fallo = null;        // fallo transitorio (pago o servicio caido): el item se conserva y se puede reintentar
     try {
         for (const item of [...carritoItems]) {
             const response = await fetch(`${API_GATEWAY_URL}/comprar`, {
@@ -221,32 +223,57 @@ async function procesarCompra() {
             });
             const data = await response.json().catch(() => ({}));
 
-            if (!response.ok) {
-                if (response.status === 401) {
-                    cerrarSesionLocal();
-                    throw new Error(`${data.detail || 'Sesión inválida o expirada.'} Inicia sesión nuevamente.`);
-                }
-                throw new Error(data.detail || data.message || `Error ${response.status} en el servidor`);
+            if (response.ok) {
+                resultados.push({ nombre: item.nombre, id: data.order.id, estado: data.order.estado, duplicado: data.duplicado, reanudado: data.reanudado });
+                carritoItems = carritoItems.filter(c => c.uid !== item.uid);
+                actualizarBadgeCarrito();
+                continue;
             }
 
-            resultados.push({ id: data.order.id, estado: data.order.estado, duplicado: data.duplicado, reanudado: data.reanudado });
-            carritoItems = carritoItems.filter(c => c.uid !== item.uid);
-            actualizarBadgeCarrito();
-        }
+            if (response.status === 401) {
+                cerrarSesionLocal();
+                throw new Error(`${data.detail || 'Sesión inválida o expirada.'} Inicia sesión nuevamente.`);
+            }
 
-        const lineas = resultados.map(r =>
-            `#${r.id}: ${r.estado}` + (r.duplicado ? ' (ya procesado antes, sin nuevo cobro)' : r.reanudado ? ' (reanudado tras fallo previo)' : ''));
-        showModal('Pedido procesado', `${lineas.join('\n')}\nCorrelation ID: ${correlationId}`, 'fa-circle-check', '#5cb85c');
+            const detalle = data.detail || data.message || `Error ${response.status} en el servidor`;
+            if ([400, 404, 409].includes(response.status)) {
+                // Rechazo definitivo (stock insuficiente, producto inexistente, orden cancelada):
+                // el item sale del carrito para no bloquear al resto ni repetir el mismo error.
+                rechazados.push({ nombre: item.nombre, detalle });
+                carritoItems = carritoItems.filter(c => c.uid !== item.uid);
+                actualizarBadgeCarrito();
+                continue;
+            }
+
+            // 402, 502, 503...: fallo transitorio. Se detiene y se conserva el item (mismo uid = misma clave).
+            fallo = detalle;
+            break;
+        }
     } catch (error) {
-        const pendientes = carritoItems.length;
-        showModal('Error en el Pedido',
-            `${error.message}\nCorrelation ID: ${correlationId}` +
-            (pendientes ? `\n${pendientes} producto(s) siguen en tu carrito; puedes reintentar sin duplicar cobros.` : ''),
-            'fa-circle-xmark', '#d9534f');
+        fallo = error.message;
     } finally {
         procesandoCompra = false;
         cargarProductos();
     }
+
+    const lineas = [];
+    resultados.forEach(r => lineas.push(
+        `OK - ${r.nombre}: orden #${r.id} ${r.estado}` +
+        (r.duplicado ? ' (ya procesado antes, sin nuevo cobro)' : r.reanudado ? ' (reanudado tras fallo previo)' : '')));
+    rechazados.forEach(r => lineas.push(`Rechazado - ${r.nombre}: ${r.detalle} (se quitó del carrito)`));
+    if (fallo) {
+        lineas.push(`Error - ${fallo}`);
+        if (carritoItems.length) {
+            lineas.push(`${carritoItems.length} producto(s) siguen en tu carrito; puedes reintentar sin duplicar cobros.`);
+        }
+    }
+    lineas.push(`Correlation ID: ${correlationId}`);
+
+    const todoOk = !fallo && rechazados.length === 0;
+    const titulo = todoOk ? 'Pedido procesado' : (resultados.length ? 'Pedido procesado parcialmente' : 'Error en el Pedido');
+    showModal(titulo, lineas.join('\n'),
+        todoOk ? 'fa-circle-check' : 'fa-circle-xmark',
+        todoOk ? '#5cb85c' : '#d9534f');
 }
 
 // --- 4. AGREGACIÓN GRAPHQL (Clients + Orders vía GraphQL Gateway) ---

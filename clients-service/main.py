@@ -50,6 +50,7 @@ def init_db():
         except Exception as e:
             logger.warning(f"Esperando PostgreSQL... ({e})")
             time.sleep(2)
+    raise RuntimeError("No se pudo conectar a PostgreSQL tras 10 intentos.")
 
 @app.on_event("startup")
 def startup():

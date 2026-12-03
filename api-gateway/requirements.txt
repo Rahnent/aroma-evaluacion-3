@@ -1,4 +1,4 @@
-fastapi
-uvicorn
-hvac
-requests
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+requests==2.34.2

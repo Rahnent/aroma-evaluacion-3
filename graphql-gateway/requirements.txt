@@ -1,4 +1,4 @@
-﻿fastapi
-uvicorn
-httpx
-strawberry-graphql[fastapi]
+fastapi==0.162.5
+uvicorn==0.54.0
+httpx==0.29.0
+strawberry-graphql[fastapi]==0.334.4
