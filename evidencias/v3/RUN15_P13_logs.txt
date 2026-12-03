@@ -1,0 +1,31 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN15
+Logs filtrados por correlation ID 'RUN15' desde 2026-12-03T16:33:20Z
+
+api-gateway-1        | 2026-12-03 16:33:20,927 [API-GATEWAY] [RUN15-P13-LOGIN] POST /api/auth/login
+api-gateway-1        | 2026-12-03 16:33:24,143 [API-GATEWAY] [RUN15-P13A] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:33:24,146 [API-GATEWAY] [RUN15-P13A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 16:33:24,146 [API-GATEWAY] [RUN15-P13A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 16:33:24,148 [API-GATEWAY] [RUN15-P13A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 16:33:26,778 [API-GATEWAY] [RUN15-P13A] pagos no disponible (http://payments-service:9001/api/payments).
+api-gateway-1        | 2026-12-03 16:33:33,318 [API-GATEWAY] [RUN15-P13B] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:33:33,321 [API-GATEWAY] [RUN15-P13B] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 16:33:33,321 [API-GATEWAY] [RUN15-P13B] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 16:33:33,322 [API-GATEWAY] [RUN15-P13B] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 16:33:33,332 [API-GATEWAY] [RUN15-P13B] [RECUPERACION] Orden #1 estaba PENDIENTE; se reanuda el flujo.
+api-gateway-1        | 2026-12-03 16:33:33,373 [API-GATEWAY] [RUN15-P13B] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+inventory-service-1  | 2026-12-03 16:33:24,158 [INVENTORY-SERVICE] [RUN15-P13A] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 16:33:24,166 [INVENTORY-SERVICE] [RUN15-P13A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+inventory-service-1  | 2026-12-03 16:33:33,334 [INVENTORY-SERVICE] [RUN15-P13B] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 16:33:33,341 [INVENTORY-SERVICE] [RUN15-P13B] [IDEMPOTENCIA] Descuento ya aplicado (RUN15-IDEM-P13). No se repite.
+auth-service-1       | 2026-12-03 16:33:20,929 [AUTH-SERVICE] [RUN15-P13-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-03 16:33:20,944 [AUTH-SERVICE] [RUN15-P13-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1       | 2026-12-03 16:33:24,145 [AUTH-SERVICE] [RUN15-P13A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:33:24,145 [AUTH-SERVICE] [RUN15-P13A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+orders-service-1     | 2026-12-03 16:33:24,155 [ORDERS-SERVICE] [RUN15-P13A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+auth-service-1       | 2026-12-03 16:33:33,320 [AUTH-SERVICE] [RUN15-P13B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:33:33,320 [AUTH-SERVICE] [RUN15-P13B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+orders-service-1     | 2026-12-03 16:33:28,076 [ORDERS-SERVICE] [RUN15-P13A-VERIFY] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-12-03 16:33:33,331 [ORDERS-SERVICE] [RUN15-P13B] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PENDIENTE). No se duplica.
+orders-service-1     | 2026-12-03 16:33:33,372 [ORDERS-SERVICE] [RUN15-P13B] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+payments-service-1   | 2026-12-03 16:33:33,361 [PAYMENTS-SERVICE] [RUN15-P13B] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.

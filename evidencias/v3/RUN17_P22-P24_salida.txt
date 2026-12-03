@@ -1,0 +1,20 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN17
+Inicio: 2026-12-03 13:33:51 -03:00
+Fin:    2026-12-03 13:34:01 -03:00
+
+
+=== SUITE v3: IDENTIDAD, ROLES Y VAULT (RUN17) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+[PASS] P22A - Login con contrasena incorrecta es rechazado (401) (HTTP 401 | CID=RUN17-P22A)
+[PASS] P22B - Login con correo desconocido es rechazado (401), sin token de otro usuario (HTTP 401 | CID=RUN17-P22B)
+[PASS] P22C - Login valido entrega token y cliente_1 (HTTP 200 | CID=RUN17-P22C)
+[PASS] P23A - Admin puede consultar el perfil de otro cliente (cliente_1) (rol admin | CID=RUN17-P23A)
+[PASS] P23B - Cliente (cliente_2) NO puede consultar el perfil de cliente_1 (CID=RUN17-P23B)
+1) Pausando vault...
+[PASS] P24A - Vault caido: compra rechazada con 503 y sin orden creada (HTTP 503, ordenes=0 | CID=RUN17-P24A)
+2) Reanudando vault...
+[PASS] P24B - Vault de vuelta: el reintento con la misma clave completa la compra (PAGADO, 1 orden) (estado=PAGADO, ordenes=1 | CID=RUN17-P24B)
+
+=== RESUMEN v3 (RUN17): 7 APROBADAS / 0 FALLIDAS ===

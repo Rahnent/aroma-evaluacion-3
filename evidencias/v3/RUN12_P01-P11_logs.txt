@@ -1,0 +1,65 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN12
+Logs filtrados por correlation ID 'RUN12' desde 2026-12-03T16:32:34Z
+
+auth-service-1       | 2026-12-03 16:32:35,195 [AUTH-SERVICE] [RUN12-P02] Intento de login para 'camila@aroma.cl'.
+inventory-service-1  | 2026-12-03 16:32:35,126 [INVENTORY-SERVICE] [RUN12-P01] Secreto X-Gateway-Secret verificado.
+auth-service-1       | 2026-12-03 16:32:35,208 [AUTH-SERVICE] [RUN12-P02] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1       | 2026-12-03 16:32:35,255 [AUTH-SERVICE] [RUN12-P03] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,255 [AUTH-SERVICE] [RUN12-P03] Validación RECHAZADA: Token ausente o formato inválido.
+api-gateway-1        | 2026-12-03 16:32:35,122 [API-GATEWAY] [RUN12-P01] GET /api/inventory/productos
+orders-service-1     | 2026-12-03 16:32:35,365 [ORDERS-SERVICE] [RUN12-P06] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (capuchino).
+clients-service-1    | 2026-12-03 16:32:35,505 [CLIENTS-SERVICE] [RUN12-P09] Consultando cliente 'cliente_1' en PostgreSQL.
+api-gateway-1        | 2026-12-03 16:32:35,122 [API-GATEWAY] [RUN12-P01] Solicitando secreto interno a Vault...
+payments-service-1   | 2026-12-03 16:32:35,390 [PAYMENTS-SERVICE] [RUN12-P06] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$6400.
+api-gateway-1        | 2026-12-03 16:32:35,124 [API-GATEWAY] [RUN12-P01] Secreto obtenido desde Vault (valor oculto).
+graphql-gateway-1    | 2026-12-03 16:32:35,504 [GRAPHQL-GATEWAY] [RUN12-P09] Consultando clients-service para 'cliente_1'...
+api-gateway-1        | 2026-12-03 16:32:35,193 [API-GATEWAY] [RUN12-P02] POST /api/auth/login
+auth-service-1       | 2026-12-03 16:32:35,303 [AUTH-SERVICE] [RUN12-P04] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+inventory-service-1  | 2026-12-03 16:32:35,132 [INVENTORY-SERVICE] [RUN12-P01] [PERSISTENCIA-BD] SELECT inventory 'latte' -> 15.
+inventory-service-1  | 2026-12-03 16:32:35,134 [INVENTORY-SERVICE] [RUN12-P01] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 16:32:35,140 [INVENTORY-SERVICE] [RUN12-P01] [PERSISTENCIA-BD] SELECT inventory 'espresso' -> 20.
+inventory-service-1  | 2026-12-03 16:32:35,142 [INVENTORY-SERVICE] [RUN12-P01] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 16:32:35,147 [INVENTORY-SERVICE] [RUN12-P01] [PERSISTENCIA-BD] SELECT inventory 'capuchino' -> 5.
+inventory-service-1  | 2026-12-03 16:32:35,309 [INVENTORY-SERVICE] [RUN12-P05] Acceso RECHAZADO (403): secreto inválido.
+inventory-service-1  | 2026-12-03 16:32:35,373 [INVENTORY-SERVICE] [RUN12-P06] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 16:32:35,382 [INVENTORY-SERVICE] [RUN12-P06] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=3.
+inventory-service-1  | 2026-12-03 16:32:35,476 [INVENTORY-SERVICE] [RUN12-P08] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-03 16:32:35,253 [API-GATEWAY] [RUN12-P03] POST /api/comprar
+orders-service-1     | 2026-12-03 16:32:35,399 [ORDERS-SERVICE] [RUN12-P06] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+orders-service-1     | 2026-12-03 16:32:35,415 [ORDERS-SERVICE] [RUN12-P07] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PAGADO). No se duplica.
+graphql-gateway-1    | 2026-12-03 16:32:35,513 [GRAPHQL-GATEWAY] [RUN12-P09] Consultando orders-service para 'cliente_1'...
+graphql-gateway-1    | 2026-12-03 16:32:35,522 [GRAPHQL-GATEWAY] [RUN12-P09] Agregación GraphQL exitosa para 'cliente_1' (2 pedidos).
+auth-service-1       | 2026-12-03 16:32:35,303 [AUTH-SERVICE] [RUN12-P04] Validación RECHAZADA: Sesión expirada.
+graphql-gateway-1    | 2026-12-03 16:32:35,578 [GRAPHQL-GATEWAY] [RUN12-P10] Acceso denegado: 'cliente_1' intentó ver datos de 'cliente_2'.
+orders-service-1     | 2026-12-03 16:32:35,472 [ORDERS-SERVICE] [RUN12-P08] [PERSISTENCIA-BD] INSERT orders -> ID=3 estado=PENDIENTE (capuchino).
+api-gateway-1        | 2026-12-03 16:32:35,256 [API-GATEWAY] [RUN12-P03] Auth rechazó la llamada (401).
+api-gateway-1        | 2026-12-03 16:32:35,301 [API-GATEWAY] [RUN12-P04] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:32:35,304 [API-GATEWAY] [RUN12-P04] Auth rechazó la llamada (401).
+api-gateway-1        | 2026-12-03 16:32:35,353 [API-GATEWAY] [RUN12-P06] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:32:35,356 [API-GATEWAY] [RUN12-P06] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 16:32:35,356 [API-GATEWAY] [RUN12-P06] Solicitando secreto interno a Vault...
+orders-service-1     | 2026-12-03 16:32:35,490 [ORDERS-SERVICE] [RUN12-P08] [PERSISTENCIA-BD] UPDATE orders ID=3: PENDIENTE -> CANCELADO.
+orders-service-1     | 2026-12-03 16:32:35,515 [ORDERS-SERVICE] [RUN12-P09] [PERSISTENCIA-BD] SELECT orders para client_id='cliente_1'.
+auth-service-1       | 2026-12-03 16:32:35,355 [AUTH-SERVICE] [RUN12-P06] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,355 [AUTH-SERVICE] [RUN12-P06] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 16:32:35,358 [API-GATEWAY] [RUN12-P06] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 16:32:35,400 [API-GATEWAY] [RUN12-P06] Flujo completo: Orden #1 PAGADO, pago #1, stock=3.
+auth-service-1       | 2026-12-03 16:32:35,405 [AUTH-SERVICE] [RUN12-P07] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,405 [AUTH-SERVICE] [RUN12-P07] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 16:32:35,403 [API-GATEWAY] [RUN12-P07] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:32:35,405 [API-GATEWAY] [RUN12-P07] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 16:32:35,405 [API-GATEWAY] [RUN12-P07] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 16:32:35,407 [API-GATEWAY] [RUN12-P07] Secreto obtenido desde Vault (valor oculto).
+auth-service-1       | 2026-12-03 16:32:35,463 [AUTH-SERVICE] [RUN12-P08] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,463 [AUTH-SERVICE] [RUN12-P08] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 16:32:35,415 [API-GATEWAY] [RUN12-P07] [IDEMPOTENCIA] Orden #1 ya estaba PAGADO. Sin nuevos efectos.
+auth-service-1       | 2026-12-03 16:32:35,503 [AUTH-SERVICE] [RUN12-P09] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,503 [AUTH-SERVICE] [RUN12-P09] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,577 [AUTH-SERVICE] [RUN12-P10] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 16:32:35,577 [AUTH-SERVICE] [RUN12-P10] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 16:32:35,461 [API-GATEWAY] [RUN12-P08] POST /api/comprar
+api-gateway-1        | 2026-12-03 16:32:35,464 [API-GATEWAY] [RUN12-P08] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 16:32:35,464 [API-GATEWAY] [RUN12-P08] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 16:32:35,466 [API-GATEWAY] [RUN12-P08] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 16:32:35,491 [API-GATEWAY] [RUN12-P08] Stock insuficiente: orden #3 CANCELADA.

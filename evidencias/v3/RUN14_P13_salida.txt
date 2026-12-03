@@ -1,0 +1,13 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN14
+Inicio: 2026-12-03 13:33:00 -03:00
+Fin:    2026-12-03 13:33:17 -03:00
+
+
+=== PRUEBA P13: PAGO CAIDO Y RECUPERACION IDEMPOTENTE (RUN14) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+1) Deteniendo payments-service...
+[PASS] P13A - HTTP 503 controlado, Order #1 estado=PENDIENTE, stock latte=14 (CID=RUN14-P13A)
+2) Reiniciando payments-service y reintentando con la MISMA clave (RUN14-IDEM-P13)...
+[PASS] P13B - Reanudado=True, Order #1 estado=PAGADO, stock latte=14, ordenes=1, pagos=1 (CID=RUN14-P13B)

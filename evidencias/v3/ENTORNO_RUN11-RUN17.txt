@@ -1,0 +1,33 @@
+Tag: v3-sistema
+Commit: 8fa1949aff022f8eff878cb516ac3e5d8e992eb6
+Fecha: 2026-12-03 13:32:24 -03:00
+
+=== git diff --stat v3-sistema (codigo) ===
+(vacio = codigo identico al tag)
+
+=== docker compose images ===
+CONTAINER                   REPOSITORY                TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+aroma-api-gateway-1         <none>                    <none>              unknown             29db39207376        0B                  N/A
+aroma-auth-service-1        <none>                    <none>              unknown             435ab03edd05        0B                  N/A
+aroma-clients-service-1     <none>                    <none>              unknown             0a2db1e11ba3        0B                  N/A
+aroma-frontend-1            <none>                    <none>              unknown             662ad4db1a44        0B                  N/A
+aroma-graphql-gateway-1     <none>                    <none>              unknown             5c7e2c09fc41        0B                  N/A
+aroma-inventory-service-1   aroma-inventory-service   latest              linux/amd64         a0530a6282d9        234MB               5 minutes ago
+aroma-orders-service-1      <none>                    <none>              unknown             f62d47173e66        0B                  N/A
+aroma-payments-service-1    <none>                    <none>              unknown             bc219e206581        0B                  N/A
+aroma-postgres-db-1         postgres                  15-alpine           linux/amd64         e18480a22d6e        417MB               2 weeks ago
+aroma-vault-1               hashicorp/vault           1.15                linux/amd64         0450896c43b1        535MB               2 years ago
+aroma-vault-init-1          hashicorp/vault           1.15                linux/amd64         0450896c43b1        535MB               2 years ago
+
+=== docker compose ps ===
+NAME                        IMAGE                                                                     COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+aroma-api-gateway-1         sha256:29db392073767bfcdb76d458c90712fb78adaf4f03cbd8b6d3652031170ccc51   "uvicorn main:app --…"   api-gateway         31 minutes ago   Up 31 minutes             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+aroma-auth-service-1        sha256:435ab03edd05bf1a9b8e5fbe0ad0adfde52d3761f5db014febefb4f4d6cbf46d   "uvicorn main:app --…"   auth-service        31 minutes ago   Up 31 minutes             0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+aroma-clients-service-1     sha256:0a2db1e11ba309a9331cd7d7281204dc317071c87277365a76afd75ab8de1a24   "uvicorn main:app --…"   clients-service     31 minutes ago   Up 31 minutes             
+aroma-frontend-1            sha256:662ad4db1a443fe5bffa8736f02974400f83b3bbb795150579890c289686eb19   "/docker-entrypoint.…"   frontend            27 minutes ago   Up 27 minutes             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+aroma-graphql-gateway-1     sha256:5c7e2c09fc4176c39e7cb953654b223ce7371268274851220a07fd98e1c91fa6   "uvicorn main:app --…"   graphql-gateway     31 minutes ago   Up 31 minutes             0.0.0.0:8002->8002/tcp, [::]:8002->8002/tcp
+aroma-inventory-service-1   aroma-inventory-service                                                   "uvicorn main:app --…"   inventory-service   5 minutes ago    Up 5 minutes              0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+aroma-orders-service-1      sha256:f62d47173e66ffa255181d300c66aa547cc9ed4cafc0be826162ce23083b09e6   "uvicorn main:app --…"   orders-service      31 minutes ago   Up 31 minutes             
+aroma-payments-service-1    sha256:bc219e206581c943bdb1b489a59f60b52a0749c5e7184e1060e610ad2964376e   "uvicorn main:app --…"   payments-service    31 minutes ago   Up 31 minutes             
+aroma-postgres-db-1         postgres:15-alpine                                                        "docker-entrypoint.s…"   postgres-db         31 minutes ago   Up 31 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+aroma-vault-1               hashicorp/vault:1.15                                                      "docker-entrypoint.s…"   vault               2 days ago       Up 2 hours                0.0.0.0:8200->8200/tcp, [::]:8200->8200/tcp

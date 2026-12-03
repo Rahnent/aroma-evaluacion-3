@@ -1,0 +1,17 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN13
+Inicio: 2026-12-03 13:32:42 -03:00
+Fin:    2026-12-03 13:32:57 -03:00
+
+
+=== PRUEBA P12: FALLO CONTROLADO Y RECUPERACION (orders-service) (RUN13) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+1) Deteniendo contenedor orders-service...
+[PASS] P12A - GraphQL rechazo correctamente ante caida de orders-service: Error de agregación: el servicio de pedidos no está disponible. No se puede entregar información incompleta. 
+(CID=RUN13-P12-FALLO-GQL)
+[PASS] P12B - API Gateway devolvio 503 controlado con X-Idempotency-Key estando orders-service caido (HTTP 503 | CID=RUN13-P12-FALLO-BUY)
+2) Reiniciando contenedor orders-service...
+[PASS] P12C - Recuperacion exitosa en GraphQL tras levantar orders-service (CID=RUN13-P12-RECUP)
+
+=== RESUMEN P12 (RUN13): 3 APROBADAS / 0 FALLIDAS ===
