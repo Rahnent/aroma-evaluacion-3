@@ -1,0 +1,13 @@
+Verificacion de integridad del codigo de v3-sistema
+Fecha: 2026-12-03 13:24:22 -0300
+Tag: v3-sistema (objeto de tag 3a743cd)
+Commit del tag: 8fa1949aff022f8eff878cb516ac3e5d8e992eb6
+HEAD comparado: 60897e2fc567f099805585ba300a663fd0c31dc2 (v3: pruebas, scripts, evidencias y documentacion)
+
+Comando (ejecutado en la raiz del repo, aroma- backend\Aroma):
+git diff --stat v3-sistema HEAD -- . ":(exclude)evidencias" ":(exclude)tests" ":(exclude)scripts" ":(exclude)*.md"
+
+Salida:
+(vacia: ningun archivo de codigo cambio entre v3-sistema y HEAD)
+
+Resultado esperado: salida vacia. Los commits posteriores al tag solo agregan pruebas, scripts, evidencias y documentacion.
