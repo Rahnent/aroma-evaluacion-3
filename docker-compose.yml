@@ -31,6 +31,8 @@
     build: ./auth-service
     ports:
       - "8001:8001"
+    environment:
+      - AUTH_PASSWORD_PEPPER=${AUTH_PASSWORD_PEPPER:?define AUTH_PASSWORD_PEPPER en .env}
 
   inventory-service:
     build: ./backend-api
