@@ -1,4 +1,4 @@
-﻿-- Restaura el estado inicial de datos de prueba (ficticios)
+-- Restaura el estado inicial de datos de prueba (ficticios)
 TRUNCATE TABLE payments, orders, inventory_movements RESTART IDENTITY CASCADE;
 
 INSERT INTO clients (id, nombre, email, rol) VALUES
