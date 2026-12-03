@@ -1,12 +1,12 @@
 # Protocolo manual de interfaz (P14–P21)
 
-Sistema evaluado: tag `v3-sistema` (completar el hash al etiquetar). URL: http://localhost:8080
+Sistema evaluado: tag `v3-sistema` (commit 8fa1949). URL: http://localhost:8080
 Datos ficticios. Cuenta: camila@aroma.cl (cliente_1).
 
 **Regla:** completa "Observado" ANTES de interpretar. Si algo falla, déjalo escrito tal cual; no lo borres.
 Una ejecución = un viewport completo. Antes de cada ejecución: `.\scripts\reset_db.ps1` y recarga la página.
 
-| Campo | RUN06 (escritorio) | RUN07 (móvil emulado) |
+| Campo | RUN18 (escritorio) | RUN19 (móvil emulado) |
 |---|---|---|
 | Ejecutor | | |
 | Fecha y hora (zona) | | |
@@ -20,8 +20,8 @@ Una ejecución = un viewport completo. Antes de cada ejecución: `.\scripts\rese
 - **Pasos:** abrir la página sin sesión.
 - **Esperado:** 3 tarjetas (Latte, Espresso, Capuchino) con stock 15, 20 y 5. Sin mensaje de error.
 - **Verificación independiente:** `docker compose exec -T postgres-db psql -U aroma_user -d aroma_db -c "SELECT * FROM inventory;"`
-- **Observado:** RUN06: ______ RUN07: ______
-- **Estado (aprobada/fallida/bloqueada):** RUN06: ___ RUN07: ___
+- **Observado:** RUN18: ______ RUN19: ______
+- **Estado (aprobada/fallida/bloqueada):** RUN18: ___ RUN19: ___
 - **Evidencia (captura + ruta):** ______
 
 ### P15 — Compra sin sesión es rechazada (F03)
@@ -69,7 +69,7 @@ Una ejecución = un viewport completo. Antes de cada ejecución: `.\scripts\rese
 
 ## Reglas de evidencia
 - Una captura por prueba, con el Correlation ID visible cuando exista.
-- Nombra los archivos `E-UI-RUN06-P17.png`, etc., y anota aquí la ruta.
-- No combines capturas de RUN06 y RUN07 como si fueran un mismo recorrido.
+- Nombra los archivos `E-UI-RUN18-P17.png`, etc., y anota aquí la ruta.
+- No combines capturas de RUN18 y RUN19 como si fueran un mismo recorrido.
 - Enmascara tokens si aparecen en DevTools.
 - Limitación a declarar: el viewport móvil es emulación del navegador.

@@ -95,7 +95,7 @@ sistema levantado. El Correlation ID de cada prueba es `<RUNxx>-<Pxx>`.
 | Script | Pruebas | Uso |
 |---|---|---|
 | `tests\test_integracion.ps1` | P01–P11 (API) | `.\tests\test_integracion.ps1 -RunId RUNxx` |
-| `tests\test_fallo_recuperacion.ps1` | P12 (caída de orders-service) | Sin parámetro; sus Correlation ID están fijos como `RUN03-P12-*`. |
+| `tests\test_fallo_recuperacion.ps1` | P12 (caída de orders-service) | `.\tests\test_fallo_recuperacion.ps1 -RunId RUNxx` |
 | `tests\test_pago_caido_recuperacion.ps1` | P13 (caída de payments-service) | `.\tests\test_pago_caido_recuperacion.ps1 -RunId RUNxx` |
 | `tests\test_v3_identidad_vault.ps1` | P22–P24 (login, roles, caída de Vault) | `.\tests\test_v3_identidad_vault.ps1 -RunId RUNxx` |
 
@@ -105,17 +105,37 @@ dispositivo físico) son manuales y **todavía no se han ejecutado**.
 Las salidas se guardan en `evidencias/`, una por ejecución. Las evidencias anteriores (`v0_linea_base/`,
 `v1_anterior/` y los archivos `E01`–`E09c`) no se borran ni se sobrescriben, y los IDs de RUN no se reutilizan.
 
-`scripts\capturar_evidencias.ps1` ejecuta P01–P13 y sanitiza tokens y valores de `.env` antes de guardar.
-**Ojo:** en su estado actual usa IDs fijos (RUN01–RUN05), escribe sobre los archivos existentes `E01`–`E07`,
-etiqueta el commit con `v2-sistema` y no oculta `AUTH_PASSWORD_PEPPER`. Hay que adaptarlo antes de
-volver a usarlo.
+Para capturar evidencias sobre una versión etiquetada se usa `scripts\capturar_evidencias_v3.ps1`. Hay que
+ejecutarlo desde esta carpeta, con el sistema ya reconstruido desde ese tag:
+
+```powershell
+.\scripts\capturar_evidencias_v3.ps1 -Tag v3-sistema -FirstRun 11
+```
+
+Ejecuta siete corridas consecutivas desde `-FirstRun`: dos de P01–P11, una de P12, dos de P13 y dos de P22–P24.
+Guarda en `evidencias\v3\` la salida, los logs filtrados por Correlation ID y la persistencia de cada corrida,
+junto con un archivo `ENTORNO_*` y un `resumen_corridas_*.csv`. Antes de guardar, oculta los tokens y los
+valores de `INTERNAL_SECRET`, `AUTH_PASSWORD_PEPPER`, `VAULT_TOKEN` y `DB_PASSWORD`. Si el tag no existe, el
+sistema no responde o ya hay evidencias de ese rango de RUN, se detiene sin escribir nada. El script anterior,
+`scripts\capturar_evidencias.ps1`, corresponde a v2 y no debe volver a usarse: escribe sobre `E01`–`E07`.
 
 Estado de las ejecuciones registradas:
 
 - RUN01–RUN05 (P01–P13): sobre `v2-sistema` (commit 49c6e2f).
 - RUN08: 7/7, pero es un **falso positivo** (el reset no se ejecutó). RUN09: 5/7, por un fallo de entorno
   (datos de RUN08 sin borrar). RUN10: 7/7. Las tres corrieron sobre el código de autenticación nuevo
-  **antes** de etiquetar `v3-sistema`, así que la suite debe repetirse sobre el tag con IDs nuevos.
+  **antes** de etiquetar `v3-sistema`; se conservan como registro del incidente, no como resultado de v3.
+- RUN11–RUN17: sobre `v3-sistema` (commit 8fa1949), en `evidencias\v3\`:
+
+  | RUN | Pruebas | Resultado |
+  |---|---|---|
+  | RUN11 | P01–P11 | 11/11 |
+  | RUN12 | P01–P11 (repetición) | 11/11 |
+  | RUN13 | P12 | 3/3 |
+  | RUN14 | P13 | 2/2 |
+  | RUN15 | P13 (repetición) | 2/2 |
+  | RUN16 | P22–P24 | 7/7 |
+  | RUN17 | P22–P24 (repetición) | 7/7 |
 
 ## 5. Autenticación (doble de prueba)
 
