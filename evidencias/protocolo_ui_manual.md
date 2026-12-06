@@ -10,7 +10,7 @@ Una ejecución = un viewport completo. Antes de cada ejecución: `.\scripts\rese
 |---|---|---|
 | Ejecutor | Matias Castillo | PENDIENTE |
 | Fecha y hora (zona) | 2026-12-03, inicio 14:06 (America/Santiago, UTC-3). Logs de RUN18 entre 17:09:39 y 17:24:03 UTC = 14:09–14:24 hora local | PENDIENTE |
-| Navegador y versión | Microsoft Edge [COMPLETAR versión exacta] | PENDIENTE |
+| Navegador y versión | Microsoft Edge 158.0.4370.61 (64 bits) | |
 | Viewport (ancho×alto) | 1280×800 | 375×667 (emulación DevTools, no dispositivo físico) |
 | Commit/tag | v3-sistema | v3-sistema |
 | Estado de la ejecución | Ejecutada (logs en `evidencias/v3/ui/RUN18_*_logs.txt`) | PENDIENTE (no ejecutada) |
