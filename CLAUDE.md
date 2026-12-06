@@ -33,6 +33,9 @@ sin duplicar orden, cobro ni descuento. Stock insuficiente -> orden CANCELADO, s
 Variables (`.env`, NO se versiona; `.env.example` si): INTERNAL_SECRET, VAULT_TOKEN, DB_USER, DB_PASSWORD,
 AUTH_PASSWORD_PEPPER, ALLOWED_ORIGINS, MAX_QUERY_DEPTH. Ningun servicio tiene secreto por defecto en codigo.
 
+## Reglas de commits
+- No agregues lineas Co-Authored-By ni de atribucion en los commits. No hagas push.
+
 ## Reglas de version y evidencia (criticas)
 1. Las evidencias deben corresponder a una version declarada. `v2-sistema` = commit 49c6e2f (ya evaluado).
    `v3-sistema` = codigo con auth verificada (pendiente de etiquetar si no existe el tag).
