@@ -111,7 +111,8 @@ try {
     Write-Host "BD despues payments: $payDesp"
     $o = GetInterno "orders-service" "/api/orders/$orderId" "$RunId-P27B"
     $p = GetInterno "payments-service" "/api/payments/order/$orderId" "$RunId-P27B"
-    $pagos = if ($p.Json) { @($p.Json.payments) } else { @() }
+    # @() envuelve todo el if: en PS 5.1 un arreglo de 1 elemento devuelto por if se desenrolla (INC-06).
+    $pagos = @(if ($p.Json) { $p.Json.payments })
     $okB = ($listo -and $ordDesp -eq $ordAntes -and $payDesp -eq $payAntes -and $ordDesp -ne "" -and
             $o.Code -eq 200 -and $o.Json.order.estado -eq "PAGADO" -and $p.Code -eq 200 -and $pagos.Count -eq 1 -and $pagos[0].monto -eq 3500)
     Check "P27B" "Tras el reinicio la orden y el pago siguen en BD (iguales a antes) y en las APIs de orders/payments" $okB "(orders HTTP $($o.Code) estado=$($o.Json.order.estado), payments HTTP $($p.Code) pagos=$($pagos.Count) | CID=$RunId-P27B)"
@@ -119,7 +120,7 @@ try {
     # 5) Visible con el token del cliente (GraphQL agrega clients + orders)
     $q = @{ query = 'query { perfilCliente(clientId: "cliente_1") { id pedidos { id producto total estado } } }' } | ConvertTo-Json
     $g = Llamar "POST" $GQL @{ "Authorization" = "Bearer $token"; "X-Correlation-ID" = "$RunId-P27C" } $q
-    $ped = if ($g.Json -and $g.Json.data) { @($g.Json.data.perfilCliente.pedidos | Where-Object { $_.id -eq $orderId }) } else { @() }
+    $ped = @(if ($g.Json -and $g.Json.data) { $g.Json.data.perfilCliente.pedidos | Where-Object { $_.id -eq $orderId } })
     $okC = ($g.Code -eq 200 -and $ped.Count -eq 1 -and $ped[0].estado -eq "PAGADO" -and $ped[0].total -eq 3500)
     Check "P27C" "Tras el reinicio el cliente ve su pedido con su token (GraphQL)" $okC "(HTTP $($g.Code), pedidos con id=${orderId}: $($ped.Count) | CID=$RunId-P27C)"
 }
