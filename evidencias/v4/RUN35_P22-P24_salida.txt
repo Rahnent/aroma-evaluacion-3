@@ -1,0 +1,23 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN35 (P22-P24, test_v3_identidad_vault.ps1)
+Inicio: 2026-12-06 17:02:32 -03:00
+Fin:    2026-12-06 17:02:43 -03:00
+Codigo de salida: 0
+
+
+=== SUITE v3: IDENTIDAD, ROLES Y VAULT (RUN35) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+[PASS] P22A - Login con contrasena incorrecta es rechazado (401) (HTTP 401 | CID=RUN35-P22A)
+[PASS] P22B - Login con correo desconocido es rechazado (401), sin token de otro usuario (HTTP 401 | CID=RUN35-P22B)
+[PASS] P22C - Login valido entrega token y cliente_1 (HTTP 200 | CID=RUN35-P22C)
+[PASS] P23A - Admin puede consultar el perfil de otro cliente (cliente_1) (rol admin | CID=RUN35-P23A)
+[PASS] P23B - Cliente (cliente_2) NO puede consultar el perfil de cliente_1 (CID=RUN35-P23B)
+1) Pausando vault...
+ Container aroma-vault-1 Paused 
+[PASS] P24A - Vault caido: compra rechazada con 503 y sin orden creada (HTTP 503, ordenes=0 | CID=RUN35-P24A)
+2) Reanudando vault...
+ Container aroma-vault-1 Unpaused 
+[PASS] P24B - Vault de vuelta: el reintento con la misma clave completa la compra (PAGADO, 1 orden) (estado=PAGADO, ordenes=1 | CID=RUN35-P24B)
+
+=== RESUMEN v3 (RUN35): 7 APROBADAS / 0 FALLIDAS ===

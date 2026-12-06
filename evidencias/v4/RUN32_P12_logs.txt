@@ -1,0 +1,27 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN32 (P12)
+Logs filtrados por correlation ID 'RUN32-P12' desde 2026-12-06T20:01:29Z
+
+auth-service-1     | 2026-12-06 20:01:30,832 [AUTH-SERVICE] [RUN32-P12-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1     | 2026-12-06 20:01:30,847 [AUTH-SERVICE] [RUN32-P12-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1     | 2026-12-06 20:01:34,235 [AUTH-SERVICE] [RUN32-P12-FALLO-GQL] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1     | 2026-12-06 20:01:34,235 [AUTH-SERVICE] [RUN32-P12-FALLO-GQL] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1     | 2026-12-06 20:01:38,244 [AUTH-SERVICE] [RUN32-P12-FALLO-BUY] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1     | 2026-12-06 20:01:38,244 [AUTH-SERVICE] [RUN32-P12-FALLO-BUY] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+clients-service-1  | 2026-12-06 20:01:34,238 [CLIENTS-SERVICE] [RUN32-P12-FALLO-GQL] Consultando cliente 'cliente_1' en PostgreSQL.
+api-gateway-1      | 2026-12-06 20:01:30,829 [API-GATEWAY] [RUN32-P12-LOGIN] POST /api/auth/login
+graphql-gateway-1  | 2026-12-06 20:01:34,236 [GRAPHQL-GATEWAY] [RUN32-P12-FALLO-GQL] Consultando clients-service para 'cliente_1'...
+clients-service-1  | 2026-12-06 20:01:45,678 [CLIENTS-SERVICE] [RUN32-P12-RECUP] Consultando cliente 'cliente_1' en PostgreSQL.
+api-gateway-1      | 2026-12-06 20:01:38,242 [API-GATEWAY] [RUN32-P12-FALLO-BUY] POST /api/comprar
+api-gateway-1      | 2026-12-06 20:01:38,244 [API-GATEWAY] [RUN32-P12-FALLO-BUY] Auth aprobó (client_id=cliente_1).
+api-gateway-1      | 2026-12-06 20:01:38,244 [API-GATEWAY] [RUN32-P12-FALLO-BUY] Solicitando secreto interno a Vault...
+api-gateway-1      | 2026-12-06 20:01:38,247 [API-GATEWAY] [RUN32-P12-FALLO-BUY] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1      | 2026-12-06 20:01:42,137 [API-GATEWAY] [RUN32-P12-FALLO-BUY] pedidos no disponible (http://orders-service:9001/api/orders).
+auth-service-1     | 2026-12-06 20:01:45,675 [AUTH-SERVICE] [RUN32-P12-RECUP] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1     | 2026-12-06 20:01:45,675 [AUTH-SERVICE] [RUN32-P12-RECUP] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+graphql-gateway-1  | 2026-12-06 20:01:34,245 [GRAPHQL-GATEWAY] [RUN32-P12-FALLO-GQL] Consultando orders-service para 'cliente_1'...
+graphql-gateway-1  | 2026-12-06 20:01:38,223 [GRAPHQL-GATEWAY] [RUN32-P12-FALLO-GQL] Fallo de dependencia: orders-service indisponible.
+orders-service-1   | 2026-12-06 20:01:45,699 [ORDERS-SERVICE] [RUN32-P12-RECUP] [PERSISTENCIA-BD] SELECT orders para client_id='cliente_1'.
+graphql-gateway-1  | 2026-12-06 20:01:45,676 [GRAPHQL-GATEWAY] [RUN32-P12-RECUP] Consultando clients-service para 'cliente_1'...
+graphql-gateway-1  | 2026-12-06 20:01:45,686 [GRAPHQL-GATEWAY] [RUN32-P12-RECUP] Consultando orders-service para 'cliente_1'...
+graphql-gateway-1  | 2026-12-06 20:01:45,709 [GRAPHQL-GATEWAY] [RUN32-P12-RECUP] Agregación GraphQL exitosa para 'cliente_1' (0 pedidos).

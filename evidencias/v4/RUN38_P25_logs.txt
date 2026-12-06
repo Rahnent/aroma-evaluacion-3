@@ -1,0 +1,20 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P25)
+Logs filtrados por correlation ID 'RUN38-P25' desde 2026-12-06T20:03:57Z
+
+orders-service-1     | 2026-12-06 20:04:00,198 [ORDERS-SERVICE] [RUN38-P25] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+auth-service-1       | 2026-12-06 20:04:00,129 [AUTH-SERVICE] [RUN38-P25-LOGIN] Intento de login para 'camila@aroma.cl'.
+api-gateway-1        | 2026-12-06 20:04:00,127 [API-GATEWAY] [RUN38-P25-LOGIN] POST /api/auth/login
+auth-service-1       | 2026-12-06 20:04:00,147 [AUTH-SERVICE] [RUN38-P25-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+orders-service-1     | 2026-12-06 20:04:00,226 [ORDERS-SERVICE] [RUN38-P25] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-12-06 20:04:00,243 [ORDERS-SERVICE] [RUN38-P25] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+payments-service-1   | 2026-12-06 20:04:00,233 [PAYMENTS-SERVICE] [RUN38-P25] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+api-gateway-1        | 2026-12-06 20:04:00,187 [API-GATEWAY] [RUN38-P25] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:04:00,189 [API-GATEWAY] [RUN38-P25] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:04:00,189 [API-GATEWAY] [RUN38-P25] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:04:00,191 [API-GATEWAY] [RUN38-P25] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:04:00,244 [API-GATEWAY] [RUN38-P25] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+auth-service-1       | 2026-12-06 20:04:00,188 [AUTH-SERVICE] [RUN38-P25] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+inventory-service-1  | 2026-12-06 20:04:00,202 [INVENTORY-SERVICE] [RUN38-P25] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:04:00,210 [INVENTORY-SERVICE] [RUN38-P25] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+auth-service-1       | 2026-12-06 20:04:00,189 [AUTH-SERVICE] [RUN38-P25] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.

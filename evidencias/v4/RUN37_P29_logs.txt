@@ -1,0 +1,16 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN37 (P29)
+Logs filtrados por correlation ID 'RUN37-P29' desde 2026-12-06T20:03:52Z
+
+payments-service-1  | 2026-12-06 20:03:54,440 [PAYMENTS-SERVICE] [RUN37-P29] Cliente del pago no coincide con la orden #1.
+payments-service-1  | 2026-12-06 20:03:54,453 [PAYMENTS-SERVICE] [RUN37-P29] Monto del pago no coincide con la orden #1.
+payments-service-1  | 2026-12-06 20:03:54,473 [PAYMENTS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$1234.
+payments-service-1  | 2026-12-06 20:03:54,481 [PAYMENTS-SERVICE] [RUN37-P29] [IDEMPOTENCIA] Pago ya registrado (ID=1). No se duplica.
+payments-service-1  | 2026-12-06 20:03:54,505 [PAYMENTS-SERVICE] [RUN37-P29] Orden #1 no está pendiente (estado=PAGADO).
+payments-service-1  | 2026-12-06 20:03:54,512 [PAYMENTS-SERVICE] [RUN37-P29] [IDEMPOTENCIA] Pago ya registrado (ID=1). No se duplica.
+orders-service-1    | 2026-12-06 20:03:54,407 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+orders-service-1    | 2026-12-06 20:03:54,439 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1    | 2026-12-06 20:03:54,453 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1    | 2026-12-06 20:03:54,467 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1    | 2026-12-06 20:03:54,489 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+orders-service-1    | 2026-12-06 20:03:54,504 [ORDERS-SERVICE] [RUN37-P29] [PERSISTENCIA-BD] SELECT orders ID=1.

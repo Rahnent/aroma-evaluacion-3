@@ -1,0 +1,23 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P28)
+Logs filtrados por correlation ID 'RUN38-P28' desde 2026-12-06T20:04:37Z
+
+auth-service-1       | 2026-12-06 20:04:40,019 [AUTH-SERVICE] [RUN38-P28-LOGIN] Intento de login para 'camila@aroma.cl'.
+payments-service-1   | 2026-12-06 20:04:40,120 [PAYMENTS-SERVICE] [RUN38-P28A] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+auth-service-1       | 2026-12-06 20:04:40,035 [AUTH-SERVICE] [RUN38-P28-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+api-gateway-1        | 2026-12-06 20:04:40,017 [API-GATEWAY] [RUN38-P28-LOGIN] POST /api/auth/login
+api-gateway-1        | 2026-12-06 20:04:40,071 [API-GATEWAY] [RUN38-P28A] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:04:40,074 [API-GATEWAY] [RUN38-P28A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:04:40,074 [API-GATEWAY] [RUN38-P28A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:04:40,075 [API-GATEWAY] [RUN38-P28A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:04:40,132 [API-GATEWAY] [RUN38-P28A] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+auth-service-1       | 2026-12-06 20:04:40,073 [AUTH-SERVICE] [RUN38-P28A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:04:40,073 [AUTH-SERVICE] [RUN38-P28A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+inventory-service-1  | 2026-12-06 20:04:40,087 [INVENTORY-SERVICE] [RUN38-P28A] Secreto X-Gateway-Secret verificado.
+orders-service-1     | 2026-12-06 20:04:40,083 [ORDERS-SERVICE] [RUN38-P28A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+inventory-service-1  | 2026-12-06 20:04:40,096 [INVENTORY-SERVICE] [RUN38-P28A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+payments-service-1   | 2026-12-06 20:04:42,142 [PAYMENTS-SERVICE] [RUN38-P28B] [IDEMPOTENCIA] Pago ya registrado (ID=1). No se duplica.
+payments-service-1   | 2026-12-06 20:04:44,063 [PAYMENTS-SERVICE] [RUN38-P28C] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).
+payments-service-1   | 2026-12-06 20:04:45,922 [PAYMENTS-SERVICE] [RUN38-P28D] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).
+orders-service-1     | 2026-12-06 20:04:40,114 [ORDERS-SERVICE] [RUN38-P28A] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-12-06 20:04:40,131 [ORDERS-SERVICE] [RUN38-P28A] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.

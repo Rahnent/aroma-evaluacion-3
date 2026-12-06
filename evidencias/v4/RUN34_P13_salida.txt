@@ -1,0 +1,26 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN34 (P13, test_pago_caido_recuperacion.ps1)
+Inicio: 2026-12-06 17:02:10 -03:00
+Fin:    2026-12-06 17:02:29 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P13: PAGO CAIDO Y RECUPERACION IDEMPOTENTE (RUN34) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+1) Deteniendo payments-service...
+ Container aroma-payments-service-1 Stopping 
+ Container aroma-payments-service-1 Stopped 
+[PASS] P13A - HTTP 503 controlado, Order #1 estado=PENDIENTE, stock latte=14 (CID=RUN34-P13A)
+2) Reiniciando payments-service y reintentando con la MISMA clave (RUN34-IDEM-P13)...
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-payments-service-1 Starting 
+ Container aroma-payments-service-1 Started 
+[PASS] P13B - Reanudado=True, Order #1 estado=PAGADO, stock latte=14, ordenes=1, pagos=1 (CID=RUN34-P13B)
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 

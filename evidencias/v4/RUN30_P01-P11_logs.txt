@@ -1,0 +1,66 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN30 (P01-P11)
+Logs filtrados por correlation ID 'RUN30-' desde 2026-12-06T20:01:16Z
+
+payments-service-1   | 2026-12-06 20:01:18,874 [PAYMENTS-SERVICE] [RUN30-P06] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$6400.
+auth-service-1       | 2026-12-06 20:01:18,660 [AUTH-SERVICE] [RUN30-P02] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-06 20:01:18,677 [AUTH-SERVICE] [RUN30-P02] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+graphql-gateway-1    | 2026-12-06 20:01:19,025 [GRAPHQL-GATEWAY] [RUN30-P09] Consultando clients-service para 'cliente_1'...
+graphql-gateway-1    | 2026-12-06 20:01:19,046 [GRAPHQL-GATEWAY] [RUN30-P09] Consultando orders-service para 'cliente_1'...
+inventory-service-1  | 2026-12-06 20:01:18,526 [INVENTORY-SERVICE] [RUN30-P01] Secreto X-Gateway-Secret verificado.
+graphql-gateway-1    | 2026-12-06 20:01:19,057 [GRAPHQL-GATEWAY] [RUN30-P09] Agregación GraphQL exitosa para 'cliente_1' (2 pedidos).
+graphql-gateway-1    | 2026-12-06 20:01:19,091 [GRAPHQL-GATEWAY] [RUN30-P10] Acceso denegado: 'cliente_1' intentó ver datos de 'cliente_2'.
+clients-service-1    | 2026-12-06 20:01:19,038 [CLIENTS-SERVICE] [RUN30-P09] Consultando cliente 'cliente_1' en PostgreSQL.
+orders-service-1     | 2026-12-06 20:01:18,827 [ORDERS-SERVICE] [RUN30-P06] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:01:18,534 [INVENTORY-SERVICE] [RUN30-P01] [PERSISTENCIA-BD] SELECT inventory 'latte' -> 15.
+orders-service-1     | 2026-12-06 20:01:18,869 [ORDERS-SERVICE] [RUN30-P06] [PERSISTENCIA-BD] SELECT orders ID=1.
+api-gateway-1        | 2026-12-06 20:01:18,523 [API-GATEWAY] [RUN30-P01] GET /api/inventory/productos
+inventory-service-1  | 2026-12-06 20:01:18,536 [INVENTORY-SERVICE] [RUN30-P01] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:01:18,542 [INVENTORY-SERVICE] [RUN30-P01] [PERSISTENCIA-BD] SELECT inventory 'espresso' -> 20.
+api-gateway-1        | 2026-12-06 20:01:18,523 [API-GATEWAY] [RUN30-P01] Solicitando secreto interno a Vault...
+auth-service-1       | 2026-12-06 20:01:18,690 [AUTH-SERVICE] [RUN30-P03] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:01:18,690 [AUTH-SERVICE] [RUN30-P03] Validación RECHAZADA: Token ausente o formato inválido.
+auth-service-1       | 2026-12-06 20:01:18,749 [AUTH-SERVICE] [RUN30-P04] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:01:18,749 [AUTH-SERVICE] [RUN30-P04] Validación RECHAZADA: Sesión expirada.
+api-gateway-1        | 2026-12-06 20:01:18,525 [API-GATEWAY] [RUN30-P01] Secreto obtenido desde Vault (valor oculto).
+inventory-service-1  | 2026-12-06 20:01:18,544 [INVENTORY-SERVICE] [RUN30-P01] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:01:18,550 [INVENTORY-SERVICE] [RUN30-P01] [PERSISTENCIA-BD] SELECT inventory 'capuchino' -> 5.
+api-gateway-1        | 2026-12-06 20:01:18,639 [API-GATEWAY] [RUN30-P02] POST /api/auth/login
+api-gateway-1        | 2026-12-06 20:01:18,688 [API-GATEWAY] [RUN30-P03] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:01:18,691 [API-GATEWAY] [RUN30-P03] Auth rechazó la llamada (401).
+auth-service-1       | 2026-12-06 20:01:18,801 [AUTH-SERVICE] [RUN30-P06] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+orders-service-1     | 2026-12-06 20:01:18,884 [ORDERS-SERVICE] [RUN30-P06] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+auth-service-1       | 2026-12-06 20:01:18,802 [AUTH-SERVICE] [RUN30-P06] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+inventory-service-1  | 2026-12-06 20:01:18,756 [INVENTORY-SERVICE] [RUN30-P05] Acceso RECHAZADO (403): secreto inválido.
+orders-service-1     | 2026-12-06 20:01:18,906 [ORDERS-SERVICE] [RUN30-P07] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PAGADO). No se duplica.
+api-gateway-1        | 2026-12-06 20:01:18,748 [API-GATEWAY] [RUN30-P04] POST /api/comprar
+inventory-service-1  | 2026-12-06 20:01:18,831 [INVENTORY-SERVICE] [RUN30-P06] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-06 20:01:18,750 [API-GATEWAY] [RUN30-P04] Auth rechazó la llamada (401).
+auth-service-1       | 2026-12-06 20:01:18,895 [AUTH-SERVICE] [RUN30-P07] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:01:18,895 [AUTH-SERVICE] [RUN30-P07] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:01:18,800 [API-GATEWAY] [RUN30-P06] POST /api/comprar
+auth-service-1       | 2026-12-06 20:01:18,957 [AUTH-SERVICE] [RUN30-P08] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+api-gateway-1        | 2026-12-06 20:01:18,803 [API-GATEWAY] [RUN30-P06] Auth aprobó (client_id=cliente_1).
+auth-service-1       | 2026-12-06 20:01:18,957 [AUTH-SERVICE] [RUN30-P08] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:01:18,803 [API-GATEWAY] [RUN30-P06] Solicitando secreto interno a Vault...
+orders-service-1     | 2026-12-06 20:01:18,967 [ORDERS-SERVICE] [RUN30-P08] [PERSISTENCIA-BD] INSERT orders -> ID=3 estado=PENDIENTE (capuchino).
+api-gateway-1        | 2026-12-06 20:01:18,804 [API-GATEWAY] [RUN30-P06] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:01:18,885 [API-GATEWAY] [RUN30-P06] Flujo completo: Orden #1 PAGADO, pago #1, stock=3.
+auth-service-1       | 2026-12-06 20:01:19,023 [AUTH-SERVICE] [RUN30-P09] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+orders-service-1     | 2026-12-06 20:01:18,986 [ORDERS-SERVICE] [RUN30-P08] [PERSISTENCIA-BD] UPDATE orders ID=3: PENDIENTE -> CANCELADO.
+api-gateway-1        | 2026-12-06 20:01:18,893 [API-GATEWAY] [RUN30-P07] POST /api/comprar
+inventory-service-1  | 2026-12-06 20:01:18,840 [INVENTORY-SERVICE] [RUN30-P06] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=3.
+auth-service-1       | 2026-12-06 20:01:19,023 [AUTH-SERVICE] [RUN30-P09] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:01:18,896 [API-GATEWAY] [RUN30-P07] Auth aprobó (client_id=cliente_1).
+inventory-service-1  | 2026-12-06 20:01:18,970 [INVENTORY-SERVICE] [RUN30-P08] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-06 20:01:18,896 [API-GATEWAY] [RUN30-P07] Solicitando secreto interno a Vault...
+auth-service-1       | 2026-12-06 20:01:19,090 [AUTH-SERVICE] [RUN30-P10] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:01:19,090 [AUTH-SERVICE] [RUN30-P10] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:01:18,897 [API-GATEWAY] [RUN30-P07] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:01:18,907 [API-GATEWAY] [RUN30-P07] [IDEMPOTENCIA] Orden #1 ya estaba PAGADO. Sin nuevos efectos.
+orders-service-1     | 2026-12-06 20:01:19,049 [ORDERS-SERVICE] [RUN30-P09] [PERSISTENCIA-BD] SELECT orders para client_id='cliente_1'.
+api-gateway-1        | 2026-12-06 20:01:18,955 [API-GATEWAY] [RUN30-P08] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:01:18,958 [API-GATEWAY] [RUN30-P08] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:01:18,958 [API-GATEWAY] [RUN30-P08] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:01:18,959 [API-GATEWAY] [RUN30-P08] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:01:18,986 [API-GATEWAY] [RUN30-P08] Stock insuficiente: orden #3 CANCELADA.

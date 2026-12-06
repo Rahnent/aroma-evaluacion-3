@@ -1,0 +1,15 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P26)
+Logs filtrados por correlation ID 'RUN38-P26' desde 2026-12-06T20:04:07Z
+
+api-gateway-1   | 2026-12-06 20:04:10,536 [API-GATEWAY] [RUN38-P26-LOGIN] POST /api/auth/login
+auth-service-1  | 2026-12-06 20:04:10,538 [AUTH-SERVICE] [RUN38-P26-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1  | 2026-12-06 20:04:10,559 [AUTH-SERVICE] [RUN38-P26-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+api-gateway-1   | 2026-12-06 20:04:10,589 [API-GATEWAY] [RUN38-P26A] POST /api/comprar
+auth-service-1  | 2026-12-06 20:04:10,590 [AUTH-SERVICE] [RUN38-P26A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+api-gateway-1   | 2026-12-06 20:04:10,591 [API-GATEWAY] [RUN38-P26A] Auth aprobó (client_id=cliente_1).
+api-gateway-1   | 2026-12-06 20:04:11,477 [API-GATEWAY] [RUN38-P26B] POST /api/comprar
+auth-service-1  | 2026-12-06 20:04:10,590 [AUTH-SERVICE] [RUN38-P26A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1  | 2026-12-06 20:04:11,479 [AUTH-SERVICE] [RUN38-P26B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+api-gateway-1   | 2026-12-06 20:04:11,479 [API-GATEWAY] [RUN38-P26B] Auth aprobó (client_id=cliente_1).
+auth-service-1  | 2026-12-06 20:04:11,479 [AUTH-SERVICE] [RUN38-P26B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.

@@ -1,0 +1,32 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN34 (P13)
+Logs filtrados por correlation ID 'RUN34-P13' desde 2026-12-06T20:02:10Z
+
+auth-service-1       | 2026-12-06 20:02:12,351 [AUTH-SERVICE] [RUN34-P13-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-06 20:02:12,366 [AUTH-SERVICE] [RUN34-P13-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1       | 2026-12-06 20:02:15,631 [AUTH-SERVICE] [RUN34-P13A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:15,631 [AUTH-SERVICE] [RUN34-P13A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1       | 2026-12-06 20:02:25,365 [AUTH-SERVICE] [RUN34-P13B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:25,365 [AUTH-SERVICE] [RUN34-P13B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+orders-service-1     | 2026-12-06 20:02:15,643 [ORDERS-SERVICE] [RUN34-P13A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+inventory-service-1  | 2026-12-06 20:02:15,647 [INVENTORY-SERVICE] [RUN34-P13A] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:02:15,655 [INVENTORY-SERVICE] [RUN34-P13A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+api-gateway-1        | 2026-12-06 20:02:12,349 [API-GATEWAY] [RUN34-P13-LOGIN] POST /api/auth/login
+orders-service-1     | 2026-12-06 20:02:19,358 [ORDERS-SERVICE] [RUN34-P13A-VERIFY] [PERSISTENCIA-BD] SELECT orders ID=1.
+inventory-service-1  | 2026-12-06 20:02:25,378 [INVENTORY-SERVICE] [RUN34-P13B] Secreto X-Gateway-Secret verificado.
+orders-service-1     | 2026-12-06 20:02:25,376 [ORDERS-SERVICE] [RUN34-P13B] [IDEMPOTENCIA] Orden ya existía (ID=1, estado=PENDIENTE). No se duplica.
+api-gateway-1        | 2026-12-06 20:02:15,630 [API-GATEWAY] [RUN34-P13A] POST /api/comprar
+inventory-service-1  | 2026-12-06 20:02:25,385 [INVENTORY-SERVICE] [RUN34-P13B] [IDEMPOTENCIA] Descuento ya aplicado (RUN34-IDEM-P13). No se repite.
+orders-service-1     | 2026-12-06 20:02:25,412 [ORDERS-SERVICE] [RUN34-P13B] [PERSISTENCIA-BD] SELECT orders ID=1.
+api-gateway-1        | 2026-12-06 20:02:15,632 [API-GATEWAY] [RUN34-P13A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:02:15,632 [API-GATEWAY] [RUN34-P13A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:02:15,634 [API-GATEWAY] [RUN34-P13A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:02:18,217 [API-GATEWAY] [RUN34-P13A] pagos no disponible (http://payments-service:9001/api/payments).
+orders-service-1     | 2026-12-06 20:02:25,428 [ORDERS-SERVICE] [RUN34-P13B] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:02:25,363 [API-GATEWAY] [RUN34-P13B] POST /api/comprar
+payments-service-1   | 2026-12-06 20:02:25,418 [PAYMENTS-SERVICE] [RUN34-P13B] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+api-gateway-1        | 2026-12-06 20:02:25,366 [API-GATEWAY] [RUN34-P13B] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:02:25,366 [API-GATEWAY] [RUN34-P13B] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:02:25,368 [API-GATEWAY] [RUN34-P13B] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:02:25,377 [API-GATEWAY] [RUN34-P13B] [RECUPERACION] Orden #1 estaba PENDIENTE; se reanuda el flujo.
+api-gateway-1        | 2026-12-06 20:02:25,429 [API-GATEWAY] [RUN34-P13B] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.

@@ -1,0 +1,23 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN37 (P28)
+Logs filtrados por correlation ID 'RUN37-P28' desde 2026-12-06T20:03:39Z
+
+payments-service-1   | 2026-12-06 20:03:42,263 [PAYMENTS-SERVICE] [RUN37-P28A] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+payments-service-1   | 2026-12-06 20:03:44,309 [PAYMENTS-SERVICE] [RUN37-P28B] [IDEMPOTENCIA] Pago ya registrado (ID=1). No se duplica.
+payments-service-1   | 2026-12-06 20:03:46,196 [PAYMENTS-SERVICE] [RUN37-P28C] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).
+payments-service-1   | 2026-12-06 20:03:48,235 [PAYMENTS-SERVICE] [RUN37-P28D] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).
+api-gateway-1        | 2026-12-06 20:03:42,143 [API-GATEWAY] [RUN37-P28-LOGIN] POST /api/auth/login
+auth-service-1       | 2026-12-06 20:03:42,145 [AUTH-SERVICE] [RUN37-P28-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-06 20:03:42,161 [AUTH-SERVICE] [RUN37-P28-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+inventory-service-1  | 2026-12-06 20:03:42,218 [INVENTORY-SERVICE] [RUN37-P28A] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-06 20:03:42,191 [API-GATEWAY] [RUN37-P28A] POST /api/comprar
+orders-service-1     | 2026-12-06 20:03:42,207 [ORDERS-SERVICE] [RUN37-P28A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+orders-service-1     | 2026-12-06 20:03:42,254 [ORDERS-SERVICE] [RUN37-P28A] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-12-06 20:03:42,277 [ORDERS-SERVICE] [RUN37-P28A] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+inventory-service-1  | 2026-12-06 20:03:42,229 [INVENTORY-SERVICE] [RUN37-P28A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+auth-service-1       | 2026-12-06 20:03:42,193 [AUTH-SERVICE] [RUN37-P28A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:03:42,193 [AUTH-SERVICE] [RUN37-P28A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:03:42,194 [API-GATEWAY] [RUN37-P28A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:03:42,194 [API-GATEWAY] [RUN37-P28A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:03:42,197 [API-GATEWAY] [RUN37-P28A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:03:42,278 [API-GATEWAY] [RUN37-P28A] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.

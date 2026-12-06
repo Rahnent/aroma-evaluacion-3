@@ -1,0 +1,48 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN35 (P22-P24)
+Logs filtrados por correlation ID 'RUN35-' desde 2026-12-06T20:02:32Z
+
+payments-service-1   | 2026-12-06 20:02:42,355 [PAYMENTS-SERVICE] [RUN35-P24B] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+inventory-service-1  | 2026-12-06 20:02:42,325 [INVENTORY-SERVICE] [RUN35-P24B] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-06 20:02:34,459 [API-GATEWAY] [RUN35-P22A] POST /api/auth/login
+graphql-gateway-1    | 2026-12-06 20:02:34,600 [GRAPHQL-GATEWAY] [RUN35-P23A] Consultando clients-service para 'cliente_1'...
+api-gateway-1        | 2026-12-06 20:02:34,495 [API-GATEWAY] [RUN35-P22B] POST /api/auth/login
+graphql-gateway-1    | 2026-12-06 20:02:34,610 [GRAPHQL-GATEWAY] [RUN35-P23A] Consultando orders-service para 'cliente_1'...
+clients-service-1    | 2026-12-06 20:02:34,603 [CLIENTS-SERVICE] [RUN35-P23A] Consultando cliente 'cliente_1' en PostgreSQL.
+graphql-gateway-1    | 2026-12-06 20:02:34,620 [GRAPHQL-GATEWAY] [RUN35-P23A] Agregación GraphQL exitosa para 'cliente_1' (0 pedidos).
+auth-service-1       | 2026-12-06 20:02:34,460 [AUTH-SERVICE] [RUN35-P22A] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-06 20:02:34,475 [AUTH-SERVICE] [RUN35-P22A] Login RECHAZADO para 'camila@aroma.cl'.
+graphql-gateway-1    | 2026-12-06 20:02:34,718 [GRAPHQL-GATEWAY] [RUN35-P23B] Acceso denegado: 'cliente_2' intentó ver datos de 'cliente_1'.
+auth-service-1       | 2026-12-06 20:02:34,497 [AUTH-SERVICE] [RUN35-P22B] Intento de login para 'nadie@aroma.cl'.
+api-gateway-1        | 2026-12-06 20:02:34,517 [API-GATEWAY] [RUN35-P22C] POST /api/auth/login
+api-gateway-1        | 2026-12-06 20:02:34,558 [API-GATEWAY] [RUN35-P23-LOGIN-ADMIN] POST /api/auth/login
+orders-service-1     | 2026-12-06 20:02:34,612 [ORDERS-SERVICE] [RUN35-P23A] [PERSISTENCIA-BD] SELECT orders para client_id='cliente_1'.
+orders-service-1     | 2026-12-06 20:02:42,317 [ORDERS-SERVICE] [RUN35-P24B] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+inventory-service-1  | 2026-12-06 20:02:42,334 [INVENTORY-SERVICE] [RUN35-P24B] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+auth-service-1       | 2026-12-06 20:02:34,512 [AUTH-SERVICE] [RUN35-P22B] Login RECHAZADO para 'nadie@aroma.cl'.
+orders-service-1     | 2026-12-06 20:02:42,349 [ORDERS-SERVICE] [RUN35-P24B] [PERSISTENCIA-BD] SELECT orders ID=1.
+api-gateway-1        | 2026-12-06 20:02:34,634 [API-GATEWAY] [RUN35-P23-LOGIN-DIEGO] POST /api/auth/login
+api-gateway-1        | 2026-12-06 20:02:35,636 [API-GATEWAY] [RUN35-P24A] POST /api/comprar
+auth-service-1       | 2026-12-06 20:02:34,519 [AUTH-SERVICE] [RUN35-P22C] Intento de login para 'camila@aroma.cl'.
+auth-service-1       | 2026-12-06 20:02:34,534 [AUTH-SERVICE] [RUN35-P22C] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+orders-service-1     | 2026-12-06 20:02:42,365 [ORDERS-SERVICE] [RUN35-P24B] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:02:35,638 [API-GATEWAY] [RUN35-P24A] Auth aprobó (client_id=cliente_1).
+auth-service-1       | 2026-12-06 20:02:34,559 [AUTH-SERVICE] [RUN35-P23-LOGIN-ADMIN] Intento de login para 'admin@aroma.cl'.
+auth-service-1       | 2026-12-06 20:02:34,574 [AUTH-SERVICE] [RUN35-P23-LOGIN-ADMIN] Login EXITOSO -> client_id='admin_1', rol='admin'.
+auth-service-1       | 2026-12-06 20:02:34,599 [AUTH-SERVICE] [RUN35-P23A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:34,599 [AUTH-SERVICE] [RUN35-P23A] Validación APROBADA (client_id: admin_1, rol: admin). Se autoriza el enrutamiento.
+auth-service-1       | 2026-12-06 20:02:34,636 [AUTH-SERVICE] [RUN35-P23-LOGIN-DIEGO] Intento de login para 'diego@aroma.cl'.
+auth-service-1       | 2026-12-06 20:02:34,655 [AUTH-SERVICE] [RUN35-P23-LOGIN-DIEGO] Login EXITOSO -> client_id='cliente_2', rol='cliente'.
+auth-service-1       | 2026-12-06 20:02:34,717 [AUTH-SERVICE] [RUN35-P23B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:34,717 [AUTH-SERVICE] [RUN35-P23B] Validación APROBADA (client_id: cliente_2, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:02:35,638 [API-GATEWAY] [RUN35-P24A] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:02:38,644 [API-GATEWAY] [RUN35-P24A] Vault no disponible.
+api-gateway-1        | 2026-12-06 20:02:42,306 [API-GATEWAY] [RUN35-P24B] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:02:42,309 [API-GATEWAY] [RUN35-P24B] Auth aprobó (client_id=cliente_1).
+auth-service-1       | 2026-12-06 20:02:35,637 [AUTH-SERVICE] [RUN35-P24A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:35,638 [AUTH-SERVICE] [RUN35-P24A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 20:02:42,309 [API-GATEWAY] [RUN35-P24B] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:02:42,310 [API-GATEWAY] [RUN35-P24B] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 20:02:42,366 [API-GATEWAY] [RUN35-P24B] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+auth-service-1       | 2026-12-06 20:02:42,308 [AUTH-SERVICE] [RUN35-P24B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 20:02:42,308 [AUTH-SERVICE] [RUN35-P24B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.

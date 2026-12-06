@@ -1,0 +1,23 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN31 (P01-P11, test_integracion.ps1)
+Inicio: 2026-12-06 17:01:23 -03:00
+Fin:    2026-12-06 17:01:25 -03:00
+Codigo de salida: 0
+
+
+=== INICIANDO SUITE DE PRUEBAS AROMA Y CAFE (RUN31) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+[PASS] P01 - Consulta de catalogo (GET /api/inventory/productos) (3 productos | CID=RUN31-P01)
+[PASS] P02 - Login valido cliente_1 (CID=RUN31-P02)
+[PASS] P03 - Rechazo compra sin sesion (401) (HTTP 401 | CID=RUN31-P03)
+[PASS] P04 - Rechazo sesion expirada (401) (HTTP 401 | CID=RUN31-P04)
+[PASS] P05 - Bloqueo acceso directo a inventory sin secreto (403) (HTTP 403 | CID=RUN31-P05)
+[PASS] P06 - Compra E2E persistente (stock 5 -> 3) (Order #1 PAGADO, stock=3 | CID=RUN31-P06)
+[PASS] P07 - Control de idempotencia ante reintento (duplicado=True | CID=RUN31-P07)
+[PASS] P08 - Rechazo por stock insuficiente (400) (HTTP 400 | CID=RUN31-P08)
+[PASS] P09 - Agregacion GraphQL autorizada (Clients + Orders) (total=2, PAGADO=1, CANCELADO=1 | CID=RUN31-P09)
+[PASS] P10 - GraphQL bloqueo de recurso ajeno (Acceso denegado: no tienes permiso para consultar recursos de otro cliente. | CID=RUN31-P10)
+[PASS] P11 - GraphQL rechazo limite de consulta (400) (HTTP 400 | CID=RUN31-P11)
+
+=== RESUMEN (RUN31): 11 APROBADAS / 0 FALLIDAS ===

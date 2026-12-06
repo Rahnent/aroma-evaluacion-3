@@ -1,0 +1,40 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN37 (P27, test_reinicio_persistencia.ps1)
+Inicio: 2026-12-06 17:03:19 -03:00
+Fin:    2026-12-06 17:03:36 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P27: PERSISTENCIA TRAS docker compose restart (RUN37) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Precondicion (ordenes/pagos/stock latte): 0/0/15 (esperado 0/0/15)
+[PASS] P27A - Pedido creado antes del reinicio (HTTP 200, PAGADO) (HTTP 200, Order #1, pago #1 | CID=RUN37-P27A)
+BD antes  orders:   1|cliente_1|latte|3500|PAGADO
+BD antes  payments: 1|1|3500|APROBADO
+1) docker compose restart postgres-db orders-service payments-service inventory-service...
+ Container aroma-postgres-db-1 Restarting 
+ Container aroma-payments-service-1 Restarting 
+ Container aroma-orders-service-1 Restarting 
+ Container aroma-inventory-service-1 Restarting 
+ Container aroma-postgres-db-1 Started 
+ Container aroma-payments-service-1 Started 
+ Container aroma-orders-service-1 Started 
+ Container aroma-inventory-service-1 Started 
+   codigo de salida de restart: 0
+   gateway listo: True
+BD despues orders:   1|cliente_1|latte|3500|PAGADO
+BD despues payments: 1|1|3500|APROBADO
+[PASS] P27B - Tras el reinicio la orden y el pago siguen en BD (iguales a antes) y en las APIs de orders/payments (orders HTTP 200 estado=PAGADO, payments HTTP 200 pagos=1 | CID=RUN37-P27B)
+[PASS] P27C - Tras el reinicio el cliente ve su pedido con su token (GraphQL) (HTTP 200, pedidos con id=1: 1 | CID=RUN37-P27C)
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P27 (RUN37): 3 APROBADAS / 0 FALLIDAS ===

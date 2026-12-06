@@ -1,0 +1,18 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P26, test_cantidad_invalida.ps1)
+Inicio: 2026-12-06 17:04:07 -03:00
+Fin:    2026-12-06 17:04:13 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P26: CANTIDAD INVALIDA (0 y -1) (RUN38) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Estado antes (ordenes/pagos/movimientos/stock): 0/0/0/capuchino=5,espresso=20,latte=15
+[PASS] P26A - Cantidad 0 rechazada (400/422) sin orden, pago, movimiento ni cambio de stock (HTTP 400, estado=0/0/0/capuchino=5,espresso=20,latte=15 | CID=RUN38-P26A)
+[PASS] P26B - Cantidad -1 rechazada (400/422) sin orden, pago, movimiento ni cambio de stock (HTTP 400, estado=0/0/0/capuchino=5,espresso=20,latte=15 | CID=RUN38-P26B)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P26 (RUN38): 2 APROBADAS / 0 FALLIDAS ===

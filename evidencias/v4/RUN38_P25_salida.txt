@@ -1,0 +1,21 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P25, test_precio_manipulado.ps1)
+Inicio: 2026-12-06 17:03:57 -03:00
+Fin:    2026-12-06 17:04:05 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P25: PRECIO MANIPULADO EN EL BODY (RUN38) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Precondicion (ordenes/pagos/stock latte): 0/0/15 (esperado 0/0/15)
+Body enviado: { "total": 1, "producto": "latte", "cantidad": 1, "precio": 1, "monto": 1 }
+[PASS] P25A - Compra con precio manipulado: HTTP 200 y respuesta con monto del servidor (3500) (HTTP 200, order.total=3500, payment.monto=3500 | CID=RUN38-P25)
+BD orders (id|producto|cantidad|total|estado): 1|latte|1|3500|PAGADO
+BD payments (id|order_id|monto|estado): 1|1|3500|APROBADO
+[PASS] P25B - BD: 1 orden total=3500 PAGADO y 1 pago monto=3500 (se ignoro precio=1/monto=1/total=1) (ordenes=1, pagos=1 | CID=RUN38-P25)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P25 (RUN38): 2 APROBADAS / 0 FALLIDAS ===

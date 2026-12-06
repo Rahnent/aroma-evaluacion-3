@@ -1,0 +1,15 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN37 (P26)
+Logs filtrados por correlation ID 'RUN37-P26' desde 2026-12-06T20:03:11Z
+
+auth-service-1  | 2026-12-06 20:03:13,954 [AUTH-SERVICE] [RUN37-P26-LOGIN] Intento de login para 'camila@aroma.cl'.
+api-gateway-1   | 2026-12-06 20:03:13,952 [API-GATEWAY] [RUN37-P26-LOGIN] POST /api/auth/login
+auth-service-1  | 2026-12-06 20:03:13,973 [AUTH-SERVICE] [RUN37-P26-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1  | 2026-12-06 20:03:14,005 [AUTH-SERVICE] [RUN37-P26A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1  | 2026-12-06 20:03:14,005 [AUTH-SERVICE] [RUN37-P26A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1  | 2026-12-06 20:03:14,882 [AUTH-SERVICE] [RUN37-P26B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1  | 2026-12-06 20:03:14,882 [AUTH-SERVICE] [RUN37-P26B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1   | 2026-12-06 20:03:14,003 [API-GATEWAY] [RUN37-P26A] POST /api/comprar
+api-gateway-1   | 2026-12-06 20:03:14,006 [API-GATEWAY] [RUN37-P26A] Auth aprobó (client_id=cliente_1).
+api-gateway-1   | 2026-12-06 20:03:14,880 [API-GATEWAY] [RUN37-P26B] POST /api/comprar
+api-gateway-1   | 2026-12-06 20:03:14,883 [API-GATEWAY] [RUN37-P26B] Auth aprobó (client_id=cliente_1).

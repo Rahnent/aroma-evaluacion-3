@@ -1,0 +1,23 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN32 (P12, test_fallo_recuperacion.ps1)
+Inicio: 2026-12-06 17:01:29 -03:00
+Fin:    2026-12-06 17:01:45 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P12: FALLO CONTROLADO Y RECUPERACION (orders-service) (RUN32) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+1) Deteniendo contenedor orders-service...
+ Container aroma-orders-service-1 Stopping 
+ Container aroma-orders-service-1 Stopped 
+[PASS] P12A - GraphQL rechazo correctamente ante caida de orders-service: Error de agregación: el servicio de pedidos no está disponible. No se puede entregar información incompleta. (CID=RUN32-P12-FALLO-GQL)
+[PASS] P12B - API Gateway devolvio 503 controlado con X-Idempotency-Key estando orders-service caido (HTTP 503 | CID=RUN32-P12-FALLO-BUY)
+2) Reiniciando contenedor orders-service...
+ Container aroma-postgres-db-1 Waiting 
+ Container aroma-postgres-db-1 Healthy 
+ Container aroma-orders-service-1 Starting 
+ Container aroma-orders-service-1 Started 
+[PASS] P12C - Recuperacion exitosa en GraphQL tras levantar orders-service (CID=RUN32-P12-RECUP)
+
+=== RESUMEN P12 (RUN32): 3 APROBADAS / 0 FALLIDAS ===

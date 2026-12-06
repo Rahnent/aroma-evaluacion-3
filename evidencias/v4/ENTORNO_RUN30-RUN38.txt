@@ -1,0 +1,38 @@
+Tag: v4-sistema
+Commit: 41b77c249ac21e037e5d3add345343c8f8b9fd0d
+HEAD: b8118dfc76dcc704e3c04fec55f1eb9ced2aacdd
+Fecha: 2026-12-06 17:01:14 -03:00
+
+=== git diff --stat v4-sistema (codigo) ===
+(vacio = codigo identico al tag)
+
+=== git status --short ===
+?? scripts/capturar_evidencias_v4.ps1
+
+=== docker compose images ===
+CONTAINER                   REPOSITORY                TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+aroma-api-gateway-1         aroma-api-gateway         latest              linux/amd64         31ae05a04c3f        221MB               3 days ago
+aroma-auth-service-1        aroma-auth-service        latest              linux/amd64         f6e62acabc54        218MB               3 days ago
+aroma-clients-service-1     aroma-clients-service     latest              linux/amd64         ee408003bcc0        234MB               15 seconds ago
+aroma-frontend-1            aroma-frontend            latest              linux/amd64         4d15de810bc3        102MB               3 days ago
+aroma-graphql-gateway-1     aroma-graphql-gateway     latest              linux/amd64         bdb80363ace1        233MB               3 days ago
+aroma-inventory-service-1   aroma-inventory-service   latest              linux/amd64         832a2bc39fc0        234MB               15 seconds ago
+aroma-orders-service-1      aroma-orders-service      latest              linux/amd64         008e412409a8        234MB               15 seconds ago
+aroma-payments-service-1    aroma-payments-service    latest              linux/amd64         ede1af9405df        234MB               15 seconds ago
+aroma-postgres-db-1         postgres                  15-alpine           linux/amd64         e18480a22d6e        417MB               2 weeks ago
+aroma-vault-1               hashicorp/vault           1.15                linux/amd64         0450896c43b1        535MB               2 years ago
+aroma-vault-init-1          hashicorp/vault           1.15                linux/amd64         0450896c43b1        535MB               2 years ago
+
+=== docker compose ps -a ===
+NAME                        IMAGE                     COMMAND                  SERVICE             CREATED          STATUS                      PORTS
+aroma-api-gateway-1         aroma-api-gateway         "uvicorn main:app --…"   api-gateway         14 seconds ago   Up 7 seconds                0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+aroma-auth-service-1        aroma-auth-service        "uvicorn main:app --…"   auth-service        15 seconds ago   Up 14 seconds               0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+aroma-clients-service-1     aroma-clients-service     "uvicorn main:app --…"   clients-service     15 seconds ago   Up 9 seconds                
+aroma-frontend-1            aroma-frontend            "/docker-entrypoint.…"   frontend            14 seconds ago   Up 7 seconds                0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+aroma-graphql-gateway-1     aroma-graphql-gateway     "uvicorn main:app --…"   graphql-gateway     14 seconds ago   Up 8 seconds                0.0.0.0:8002->8002/tcp, [::]:8002->8002/tcp
+aroma-inventory-service-1   aroma-inventory-service   "uvicorn main:app --…"   inventory-service   15 seconds ago   Up 9 seconds                0.0.0.0:9000->9000/tcp, [::]:9000->9000/tcp
+aroma-orders-service-1      aroma-orders-service      "uvicorn main:app --…"   orders-service      15 seconds ago   Up 9 seconds                
+aroma-payments-service-1    aroma-payments-service    "uvicorn main:app --…"   payments-service    14 seconds ago   Up 8 seconds                
+aroma-postgres-db-1         postgres:15-alpine        "docker-entrypoint.s…"   postgres-db         15 seconds ago   Up 14 seconds (healthy)     0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+aroma-vault-1               hashicorp/vault:1.15      "docker-entrypoint.s…"   vault               15 seconds ago   Up 14 seconds               0.0.0.0:8200->8200/tcp, [::]:8200->8200/tcp
+aroma-vault-init-1          hashicorp/vault:1.15      "sh -c 'until vault …"   vault-init          15 seconds ago   Exited (0) 12 seconds ago   

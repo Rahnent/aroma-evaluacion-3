@@ -1,0 +1,22 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN38 (P28, test_pago_409.ps1)
+Inicio: 2026-12-06 17:04:37 -03:00
+Fin:    2026-12-06 17:04:48 -03:00
+Codigo de salida: 0
+
+
+=== PRUEBA P28: PAYMENTS IDEMPOTENTE Y 409 CON DATOS DISTINTOS (RUN38) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Precondicion (ordenes/pagos/stock latte): 0/0/15 (esperado 0/0/15)
+BD payments (id|clave|order_id|client_id|monto|estado): 1|RUN38-IDEM-P28|1|cliente_1|3500|APROBADO
+[PASS] P28A - Compra por el gateway: 200, orden PAGADO y 1 pago con la clave enviada (HTTP 200, Order #1, pago #1 | CID=RUN38-P28A)
+[PASS] P28B - Misma clave y mismos datos: 200 idempotente (duplicado=true, mismo id), sin fila nueva (HTTP 200, duplicado=True, id=1 | CID=RUN38-P28B)
+[PASS] P28C - Misma clave con order_id distinto (2): 409 por clave reutilizada, sin fila nueva ni cambios (HTTP 409 | CID=RUN38-P28C)
+BD payments al final: 1|RUN38-IDEM-P28|1|cliente_1|3500|APROBADO
+[PASS] P28D - Misma clave con monto distinto (1): 409 por clave reutilizada, sin fila nueva y monto sigue en 3500 (HTTP 409 | CID=RUN38-P28D)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P28 (RUN38): 4 APROBADAS / 0 FALLIDAS ===

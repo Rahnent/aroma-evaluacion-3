@@ -1,0 +1,19 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN37 (P29, test_integridad_pagos_P29.ps1)
+Inicio: 2026-12-06 17:03:52 -03:00
+Fin:    2026-12-06 17:03:54 -03:00
+Codigo de salida: 0
+
+[PASS] P29 prepara orden pendiente
+[PASS] P29 rechaza orden inexistente
+[PASS] P29 rechaza cliente distinto
+[PASS] P29 rechaza monto distinto
+[PASS] P29 acepta pago valido
+[PASS] P29 primer pago no duplicado
+[PASS] P29 conserva idempotencia
+[PASS] P29 reintento marcado duplicado
+[PASS] P29 marca orden como pagada
+[PASS] P29 rechaza nueva clave para orden pagada
+[PASS] P29 permite reintento idempotente tras pago
+[PASS] P29 pago existente sigue siendo duplicado
+[PASS] P29 solo registra un pago para la orden probada
