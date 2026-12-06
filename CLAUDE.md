@@ -38,7 +38,7 @@ AUTH_PASSWORD_PEPPER, ALLOWED_ORIGINS, MAX_QUERY_DEPTH. Ningun servicio tiene se
 
 ## Reglas de version y evidencia (criticas)
 1. Las evidencias deben corresponder a una version declarada. `v2-sistema` = commit 49c6e2f (ya evaluado).
-   `v3-sistema` = codigo con auth verificada (pendiente de etiquetar si no existe el tag).
+   `v3-sistema` = commit 8fa1949 (auth verificada). Version vigente: `v4-sistema` = commit 41b77c2 (payments valida la orden).
 2. Cambiar codigo de un servicio, del compose, del frontend o de `.env.example` DESPUES de etiquetar una
    version crea una version nueva y obliga a repetir las pruebas afectadas. Antes de editar codigo del sistema,
    avisa al usuario y espera confirmacion. Tests, scripts y evidencias si pueden cambiar.
@@ -46,7 +46,9 @@ AUTH_PASSWORD_PEPPER, ALLOWED_ORIGINS, MAX_QUERY_DEPTH. Ningun servicio tiene se
    guardar una verificacion `git diff --stat <tag> HEAD` excluyendo evidencias, tests y scripts (debe quedar vacia).
 4. NUNCA borrar ni sobrescribir evidencias previas: `evidencias/v0_linea_base`, `evidencias/v1_anterior`,
    RUN08 y RUN09 (falsos positivos / fallos de entorno, conservados a proposito). No reutilizar IDs de RUN.
-5. IDs: pruebas P01-P11 (API), P12-P13 (recuperacion), P14-P21 (interfaz manual), P22-P24 (identidad y Vault).
+5. IDs: pruebas P01-P11 (API), P12-P13 (recuperacion), P14-P21 (interfaz manual), P22-P24 (identidad y Vault),
+   P25-P28 (agregadas en v3: precio manipulado, cantidad invalida, persistencia, pago 409), P29 (agregada en v4: integridad de pagos).
+   Siguiente RUN libre = RUN39. Siguiente INC libre = INC-08.
    Correlation ID = `<RUNxx>-<Pxx>`. Continuar la numeracion de RUN y de E (no repetir prefijos de E).
 6. Si una prueba falla, guardar la salida tal cual, abrir incidencia con causa confirmada por logs y repetir
    tras corregir. No ajustar una prueba para que pase. Un fallo de entorno no es un defecto del sistema.
@@ -62,7 +64,8 @@ AUTH_PASSWORD_PEPPER, ALLOWED_ORIGINS, MAX_QUERY_DEPTH. Ningun servicio tiene se
 - Reset de datos: `.\scripts\reset_db.ps1` (restaura latte=15, espresso=20, capuchino=5; vacia orders, payments y
   movimientos). Una prueba que dependa del reset debe verificar su precondicion.
 - Caida de Vault: usar `docker compose pause vault` / `unpause vault` (con `stop`/`start` Vault dev pierde el secreto).
-- Evidencias en `evidencias/`; capturar con `.\scripts\capturar_evidencias.ps1` y sanitizar secretos.
+- Evidencias en `evidencias/`; capturar con `.\scripts\capturar_evidencias_v4.ps1` y sanitizar secretos.
+  NO volver a usar `capturar_evidencias.ps1` (v2): sobrescribe E01-E07.
 - Logs con `[CID]`; el gateway, inventory, orders y payments registran la cadena de cada operacion.
 
 ## Limitaciones conocidas (declararlas, no ocultarlas)
@@ -70,14 +73,15 @@ AUTH_PASSWORD_PEPPER, ALLOWED_ORIGINS, MAX_QUERY_DEPTH. Ningun servicio tiene se
   NO hay credenciales diferenciadas por servicio (observacion del profesor de la Unidad 2).
 - El gateway concentra la orquestacion de la compra y guarda catalogo y precios (observacion del profesor).
 - El stock reservado con una orden PENDIENTE no se libera si el usuario abandona.
-- Payments no verifica que la orden exista ni que el monto coincida; orders confia en el client_id que envia el gateway.
+- Desde v4 payments valida la orden contra orders-service (existencia, cliente, monto y estado PENDIENTE); orders confia en el client_id que envia el gateway.
 - Pruebas automaticas solo en PowerShell (Windows); la interfaz se prueba manualmente (`evidencias/protocolo_ui_manual.md`).
 - Puertos publicados para pruebas: 5432, 8001, 8200 y 9000. El readme de la Unidad 2 los contradice: reescribirlo.
 - Analitica y gRPC: sin implementar; falta la decision escrita (ADR) que justifique por que no aplican.
 - Una orden "perdida" en la numeracion (ej. IDs 1 y 3) es normal: ON CONFLICT DO NOTHING consume la secuencia.
 
 ## Pendiente (actualizar al avanzar)
-- Etiquetar `v3-sistema` y repetir la suite sobre ella (IDs de RUN nuevos).
-- Interfaz en navegador, escritorio y movil emulado (P14-P21), sobre la version final.
-- Expediente: inventario de flujos, criterios, fichas, registro de incidencias, indicadores, matriz de trazabilidad.
-- Reescribir `readme.md` con lo que realmente existe; ADR de orquestacion y de analitica/gRPC.
+- Interfaz sobre `v4-sistema`: P17, P19 y P20 (no ejecutadas).
+- RUN19, interfaz en movil emulado (no ejecutada).
+- Confirmacion de ADR-1 y ADR-2 por el equipo (en `readme.md`).
+- Carpeta `informe/`.
+- Video.
