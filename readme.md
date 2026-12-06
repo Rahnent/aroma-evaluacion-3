@@ -139,7 +139,7 @@ Estado de las ejecuciones registradas:
 - RUN08: 7/7, pero es un **falso positivo** (el reset no se ejecutó). RUN09: 5/7, por un fallo de entorno
   (datos de RUN08 sin borrar). RUN10: 7/7. Las tres corrieron sobre el código de autenticación nuevo
   **antes** de etiquetar `v3-sistema`; se conservan como registro del incidente, no como resultado de v3.
-- RUN11–RUN17 y RUN20: sobre `v3-sistema` (commit 8fa1949), en `evidencias\v3\` (RUN18–RUN19 son las
+- RUN11–RUN17, RUN20 y RUN21: sobre `v3-sistema` (commit 8fa1949), en `evidencias\v3\` (RUN18–RUN19 son las
   pruebas manuales de interfaz):
 
   | RUN | Pruebas | Resultado |
@@ -151,12 +151,23 @@ Estado de las ejecuciones registradas:
   | RUN15 | P13 (repetición) | 2/2 |
   | RUN16 | P22–P24 | 7/7 |
   | RUN17 | P22–P24 (repetición) | 7/7 |
-  | RUN20 | P25–P28 | 9/11: P25 2/2, P26 2/2, P27 1/3, P28 4/4 |
+  | RUN20 | P25–P28 | 9/11: P25 2/2, P26 2/2, P27 1/3, P28 4/4 (P27B y P27C fallidas por INC-06, defecto de la prueba) |
+  | RUN21 | P25–P28 (repetición tras corregir P27) | 11/11: P25 2/2, P26 2/2, P27 3/3, P28 4/4 |
 
-  En RUN20 fallaron P27B y P27C. Los logs de esa corrida (`RUN20_P27_logs.txt`) registran 1 pago para la
-  orden y la agregación GraphQL con 1 pedido, y la BD era igual antes y después del reinicio; la causa
-  probable está en la prueba (conteo de un arreglo de un elemento en PowerShell 5.1), **pendiente de
-  confirmar**. El resultado se conserva tal cual; P27 no se considera aprobada.
+  RUN20 se conserva tal cual, con el FAIL de P27B y P27C; ver INC-06.
+
+- **INC-06: defecto de la prueba P27, no del sistema.**
+  - *Síntoma (RUN20):* P27B y P27C fallaron con `pagos=` y `pedidos con id=1:` vacíos
+    (`evidencias/v3/RUN20_P27_salida.txt`).
+  - *Causa:* en Windows PowerShell 5.1, `$x = if (...) { @(...) } else { @() }` desenrolla un arreglo de un
+    solo elemento y deja en `$x` un objeto suelto; `.Count` de un `PSCustomObject` sale vacío en 5.1, así que
+    la comparación con 1 fallaba. El sistema respondió bien: `RUN20_P27_logs.txt` registra
+    `SELECT payments order_id=1 -> 1 fila(s)` (CID RUN20-P27B) y `Agregación GraphQL exitosa para 'cliente_1'
+    (1 pedidos)` (CID RUN20-P27C), y la BD era igual antes y después del reinicio.
+  - *Corrección:* commit `3001569` ("tests: corrige conteo de arreglos en P27 (INC-06)"): `@()` envuelve el
+    `if` completo (`$pagos = @(if (...) {...})`, igual para `$ped`). No se tocó código del sistema.
+  - *Resultado:* RUN21 sobre `v3-sistema` (8fa1949): P27 3/3 (P27A, P27B y P27C aprobadas;
+    `evidencias/v3/RUN21_P27_salida.txt`), y la suite P25–P28 11/11.
 
 - Integridad: `evidencias/E10_verificacion_integridad_v3.txt` registra que el código de HEAD no difiere de
   `v3-sistema` (salida vacía de `git diff --stat` excluyendo evidencias, tests, scripts y `.md`). Las
@@ -183,7 +194,7 @@ Estado de las ejecuciones registradas:
 - Credenciales internas compartidas: todos los servicios usan un único `INTERNAL_SECRET`; no hay
   credenciales diferenciadas por servicio (observación del profesor en la Unidad 2).
 - El 409 de payments (misma clave de idempotencia con datos distintos) solo se prueba con una llamada
-  directa a payments (P28, RUN20); no hay prueba a través del gateway.
+  directa a payments (P28, RUN20 y RUN21); no hay prueba a través del gateway.
 - El `docker-compose.yml` no define un volumen para Postgres: los datos sobreviven a `docker compose restart`,
   pero se pierden con `docker compose down` (el contenedor nuevo arranca con la base vacía).
 - Interfaz: el modal de sesión expirada muestra duplicado el texto "Inicia sesión nuevamente"; el modal de
