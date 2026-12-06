@@ -1,8 +1,11 @@
-﻿import logging
+import json
+import logging
 import os
 import secrets
 import time
 from contextlib import closing
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -15,6 +18,7 @@ logger = logging.getLogger("payments-service")
 app = FastAPI(title="Payments Service (Sandbox)")
 
 GATEWAY_SECRET = os.environ["INTERNAL_SECRET"]
+ORDERS_SERVICE_URL = os.getenv("ORDERS_SERVICE_URL", "http://orders-service:9001")
 
 
 class PaymentRequest(BaseModel):
@@ -30,7 +34,7 @@ def get_db():
         port=os.getenv("DB_PORT", "5432"),
         dbname=os.getenv("DB_NAME", "aroma_db"),
         user=os.getenv("DB_USER", "postgres"),
-        password=os.getenv("DB_PASSWORD", "postgres"),
+        password=os.environ["DB_PASSWORD"],
     )
 
 
@@ -68,6 +72,36 @@ def verificar_secreto(x_gateway_secret: str | None):
         raise HTTPException(status_code=403, detail="Acceso denegado: secreto interno inválido.")
 
 
+def obtener_orden(order_id: int, correlation_id: str) -> dict:
+    request = Request(
+        f"{ORDERS_SERVICE_URL}/api/orders/{order_id}",
+        headers={
+            "X-Gateway-Secret": GATEWAY_SECRET,
+            "X-Correlation-ID": correlation_id,
+        },
+    )
+    try:
+        with urlopen(request, timeout=4) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        if error.code == 404:
+            raise HTTPException(status_code=404, detail="Orden no encontrada.")
+        logger.error(f"[{correlation_id}] orders-service respondió HTTP {error.code}.")
+        raise HTTPException(status_code=502, detail="No se pudo validar la orden.")
+    except (URLError, TimeoutError) as error:
+        logger.error(f"[{correlation_id}] orders-service no disponible: {error}.")
+        raise HTTPException(status_code=503, detail="Servicio de órdenes no disponible.")
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        logger.error(f"[{correlation_id}] Respuesta inválida de orders-service: {error}.")
+        raise HTTPException(status_code=502, detail="Respuesta inválida del servicio de órdenes.")
+
+    order = data.get("order") if isinstance(data, dict) else None
+    if not isinstance(order, dict) or not all(key in order for key in ("client_id", "total", "estado")):
+        logger.error(f"[{correlation_id}] orders-service devolvió una orden incompleta.")
+        raise HTTPException(status_code=502, detail="Respuesta incompleta del servicio de órdenes.")
+    return order
+
+
 @app.post("/api/payments")
 def procesar_pago(
     payment: PaymentRequest,
@@ -75,6 +109,29 @@ def procesar_pago(
     x_gateway_secret: str | None = Header(default=None),
 ):
     verificar_secreto(x_gateway_secret)
+
+    with closing(get_db()) as conn, conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
+        cur.execute("SELECT * FROM payments WHERE idempotency_key = %s;", (payment.idempotency_key,))
+        existente = cur.fetchone()
+        if existente:
+            if (existente["order_id"], existente["client_id"], existente["monto"]) != \
+               (payment.order_id, payment.client_id, payment.monto):
+                logger.warning(f"[{x_correlation_id}] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID={existente['id']}).")
+                raise HTTPException(status_code=409, detail="La clave de idempotencia ya se usó con datos distintos.")
+            logger.info(f"[{x_correlation_id}] [IDEMPOTENCIA] Pago ya registrado (ID={existente['id']}). No se duplica.")
+            return {"duplicado": True, "payment": existente}
+
+    order = obtener_orden(payment.order_id, x_correlation_id)
+    if order["client_id"] != payment.client_id:
+        logger.warning(f"[{x_correlation_id}] Cliente del pago no coincide con la orden #{payment.order_id}.")
+        raise HTTPException(status_code=409, detail="El cliente no coincide con la orden.")
+    if order["total"] != payment.monto:
+        logger.warning(f"[{x_correlation_id}] Monto del pago no coincide con la orden #{payment.order_id}.")
+        raise HTTPException(status_code=400, detail="El monto no coincide con el total de la orden.")
+    if order["estado"] != "PENDIENTE":
+        logger.warning(f"[{x_correlation_id}] Orden #{payment.order_id} no está pendiente (estado={order['estado']}).")
+        raise HTTPException(status_code=409, detail="La orden no está pendiente y no puede pagarse.")
+
     with closing(get_db()) as conn, conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
         cur.execute(
             """

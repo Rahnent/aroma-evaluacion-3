@@ -80,6 +80,7 @@
     build: ./payments-service
     environment:
       - INTERNAL_SECRET=${INTERNAL_SECRET}
+      - ORDERS_SERVICE_URL=http://orders-service:9001
       - DB_HOST=postgres-db
       - DB_NAME=aroma_db
       - DB_USER=${DB_USER:-aroma_user}
@@ -87,6 +88,8 @@
     depends_on:
       postgres-db:
         condition: service_healthy
+      orders-service:
+        condition: service_started
 
   api-gateway:
     build: ./api-gateway
