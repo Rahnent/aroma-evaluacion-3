@@ -1,0 +1,13 @@
+﻿auth-service-1       | 2026-12-03 17:12:23,941 [AUTH-SERVICE] [REQ-1796317943926-7J1KL] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:12:23,941 [AUTH-SERVICE] [REQ-1796317943926-7J1KL] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+payments-service-1   | 2026-12-03 17:12:23,989 [PAYMENTS-SERVICE] [REQ-1796317943926-7J1KL] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=7, monto=$2500.
+orders-service-1     | 2026-12-03 17:12:23,955 [ORDERS-SERVICE] [REQ-1796317943926-7J1KL] [IDEMPOTENCIA] Orden ya existía (ID=8, estado=PENDIENTE). No se duplica.
+orders-service-1     | 2026-12-03 17:12:24,002 [ORDERS-SERVICE] [REQ-1796317943926-7J1KL] [PERSISTENCIA-BD] UPDATE orders ID=8: PENDIENTE -> PAGADO.
+inventory-service-1  | 2026-12-03 17:12:23,959 [INVENTORY-SERVICE] [REQ-1796317943926-7J1KL] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 17:12:23,966 [INVENTORY-SERVICE] [REQ-1796317943926-7J1KL] [IDEMPOTENCIA] Descuento ya aplicado (IDEM-REQ-1796317911438-V7DBU). No se repite.
+api-gateway-1        | 2026-12-03 17:12:23,938 [API-GATEWAY] [REQ-1796317943926-7J1KL] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:12:23,942 [API-GATEWAY] [REQ-1796317943926-7J1KL] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:12:23,942 [API-GATEWAY] [REQ-1796317943926-7J1KL] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:12:23,945 [API-GATEWAY] [REQ-1796317943926-7J1KL] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 17:12:23,956 [API-GATEWAY] [REQ-1796317943926-7J1KL] [RECUPERACION] Orden #8 estaba PENDIENTE; se reanuda el flujo.
+api-gateway-1        | 2026-12-03 17:12:24,003 [API-GATEWAY] [REQ-1796317943926-7J1KL] Flujo completo: Orden #8 PAGADO, pago #7, stock=18.

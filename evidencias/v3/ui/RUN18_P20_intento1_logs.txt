@@ -1,0 +1,10 @@
+﻿auth-service-1       | 2026-12-03 17:11:54,366 [AUTH-SERVICE] [REQ-1796317914352-VETD4] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:11:54,366 [AUTH-SERVICE] [REQ-1796317914352-VETD4] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+inventory-service-1  | 2026-12-03 17:11:54,381 [INVENTORY-SERVICE] [REQ-1796317914352-VETD4] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 17:11:54,389 [INVENTORY-SERVICE] [REQ-1796317914352-VETD4] [PERSISTENCIA-BD] UPDATE inventory 'espresso' -> stock=18.
+orders-service-1     | 2026-12-03 17:11:54,377 [ORDERS-SERVICE] [REQ-1796317914352-VETD4] [PERSISTENCIA-BD] INSERT orders -> ID=8 estado=PENDIENTE (espresso).
+api-gateway-1        | 2026-12-03 17:11:54,363 [API-GATEWAY] [REQ-1796317914352-VETD4] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:11:54,367 [API-GATEWAY] [REQ-1796317914352-VETD4] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:54,367 [API-GATEWAY] [REQ-1796317914352-VETD4] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:11:54,369 [API-GATEWAY] [REQ-1796317914352-VETD4] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 17:11:56,966 [API-GATEWAY] [REQ-1796317914352-VETD4] pagos no disponible (http://payments-service:9001/api/payments).

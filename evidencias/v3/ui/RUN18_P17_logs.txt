@@ -1,0 +1,12 @@
+﻿auth-service-1       | 2026-12-03 17:09:39,392 [AUTH-SERVICE] [REQ-1796317779376-X610S] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:09:39,392 [AUTH-SERVICE] [REQ-1796317779376-X610S] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+orders-service-1     | 2026-12-03 17:09:39,431 [ORDERS-SERVICE] [REQ-1796317779376-X610S] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (espresso).
+orders-service-1     | 2026-12-03 17:09:39,488 [ORDERS-SERVICE] [REQ-1796317779376-X610S] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+inventory-service-1  | 2026-12-03 17:09:39,438 [INVENTORY-SERVICE] [REQ-1796317779376-X610S] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 17:09:39,448 [INVENTORY-SERVICE] [REQ-1796317779376-X610S] [PERSISTENCIA-BD] UPDATE inventory 'espresso' -> stock=19.
+api-gateway-1        | 2026-12-03 17:09:39,390 [API-GATEWAY] [REQ-1796317779376-X610S] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:09:39,393 [API-GATEWAY] [REQ-1796317779376-X610S] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:09:39,394 [API-GATEWAY] [REQ-1796317779376-X610S] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:09:39,397 [API-GATEWAY] [REQ-1796317779376-X610S] Secreto obtenido desde Vault (valor oculto).
+payments-service-1   | 2026-12-03 17:09:39,476 [PAYMENTS-SERVICE] [REQ-1796317779376-X610S] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$2500.
+api-gateway-1        | 2026-12-03 17:09:39,490 [API-GATEWAY] [REQ-1796317779376-X610S] Flujo completo: Orden #1 PAGADO, pago #1, stock=19.

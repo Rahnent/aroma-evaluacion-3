@@ -1,0 +1,4 @@
+﻿auth-service-1     | 2026-12-03 17:24:03,990 [AUTH-SERVICE] [REQ-1796318643976-BATJU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1     | 2026-12-03 17:24:03,991 [AUTH-SERVICE] [REQ-1796318643976-BATJU] Validación RECHAZADA: Sesión expirada.
+api-gateway-1      | 2026-12-03 17:24:03,988 [API-GATEWAY] [REQ-1796318643976-BATJU] POST /api/comprar
+api-gateway-1      | 2026-12-03 17:24:03,991 [API-GATEWAY] [REQ-1796318643976-BATJU] Auth rechazó la llamada (401).

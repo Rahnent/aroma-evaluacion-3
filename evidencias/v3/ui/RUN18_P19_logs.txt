@@ -1,0 +1,70 @@
+﻿orders-service-1     | 2026-12-03 17:11:08,805 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=2 estado=PENDIENTE (capuchino).
+orders-service-1     | 2026-12-03 17:11:08,848 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=2: PENDIENTE -> PAGADO.
+payments-service-1   | 2026-12-03 17:11:08,832 [PAYMENTS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=2, monto=$3200.
+payments-service-1   | 2026-12-03 17:11:08,901 [PAYMENTS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=3, monto=$3200.
+payments-service-1   | 2026-12-03 17:11:08,972 [PAYMENTS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=4, monto=$3200.
+orders-service-1     | 2026-12-03 17:11:08,874 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=3 estado=PENDIENTE (capuchino).
+orders-service-1     | 2026-12-03 17:11:08,917 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=3: PENDIENTE -> PAGADO.
+payments-service-1   | 2026-12-03 17:11:09,039 [PAYMENTS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=5, monto=$3200.
+orders-service-1     | 2026-12-03 17:11:08,946 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=4 estado=PENDIENTE (capuchino).
+orders-service-1     | 2026-12-03 17:11:08,985 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=4: PENDIENTE -> PAGADO.
+orders-service-1     | 2026-12-03 17:11:09,012 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=5 estado=PENDIENTE (capuchino).
+payments-service-1   | 2026-12-03 17:11:09,107 [PAYMENTS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=6, monto=$3200.
+orders-service-1     | 2026-12-03 17:11:09,053 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=5: PENDIENTE -> PAGADO.
+orders-service-1     | 2026-12-03 17:11:09,082 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=6 estado=PENDIENTE (capuchino).
+orders-service-1     | 2026-12-03 17:11:09,119 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=6: PENDIENTE -> PAGADO.
+auth-service-1       | 2026-12-03 17:11:08,790 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+api-gateway-1        | 2026-12-03 17:11:08,787 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+orders-service-1     | 2026-12-03 17:11:09,147 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] INSERT orders -> ID=7 estado=PENDIENTE (capuchino).
+auth-service-1       | 2026-12-03 17:11:08,790 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1       | 2026-12-03 17:11:08,861 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:11:08,861 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1       | 2026-12-03 17:11:08,932 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+orders-service-1     | 2026-12-03 17:11:09,173 [ORDERS-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE orders ID=7: PENDIENTE -> CANCELADO.
+api-gateway-1        | 2026-12-03 17:11:08,792 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+auth-service-1       | 2026-12-03 17:11:08,932 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 17:11:08,792 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:11:08,795 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+auth-service-1       | 2026-12-03 17:11:08,998 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:11:08,998 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 17:11:08,850 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Flujo completo: Orden #2 PAGADO, pago #2, stock=4.
+auth-service-1       | 2026-12-03 17:11:09,069 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:11:09,069 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 17:11:08,859 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+auth-service-1       | 2026-12-03 17:11:09,134 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-03 17:11:09,134 [AUTH-SERVICE] [REQ-1796317868772-LC1ZU] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-03 17:11:08,862 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:08,862 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:11:08,865 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 17:11:08,918 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Flujo completo: Orden #3 PAGADO, pago #3, stock=3.
+inventory-service-1  | 2026-12-03 17:11:08,811 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 17:11:08,821 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=4.
+api-gateway-1        | 2026-12-03 17:11:08,929 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:11:08,934 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:08,934 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+inventory-service-1  | 2026-12-03 17:11:08,879 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-03 17:11:08,936 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+inventory-service-1  | 2026-12-03 17:11:08,891 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=3.
+api-gateway-1        | 2026-12-03 17:11:08,986 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Flujo completo: Orden #4 PAGADO, pago #4, stock=2.
+inventory-service-1  | 2026-12-03 17:11:08,951 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-03 17:11:08,962 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=2.
+inventory-service-1  | 2026-12-03 17:11:09,016 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-03 17:11:08,996 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+inventory-service-1  | 2026-12-03 17:11:09,028 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=1.
+api-gateway-1        | 2026-12-03 17:11:08,999 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:08,999 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+inventory-service-1  | 2026-12-03 17:11:09,087 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-03 17:11:09,001 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+inventory-service-1  | 2026-12-03 17:11:09,098 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=0.
+api-gateway-1        | 2026-12-03 17:11:09,055 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Flujo completo: Orden #5 PAGADO, pago #5, stock=1.
+api-gateway-1        | 2026-12-03 17:11:09,066 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:11:09,069 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:09,070 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+inventory-service-1  | 2026-12-03 17:11:09,152 [INVENTORY-SERVICE] [REQ-1796317868772-LC1ZU] Secreto X-Gateway-Secret verificado.
+api-gateway-1        | 2026-12-03 17:11:09,072 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 17:11:09,121 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Flujo completo: Orden #6 PAGADO, pago #6, stock=0.
+api-gateway-1        | 2026-12-03 17:11:09,132 [API-GATEWAY] [REQ-1796317868772-LC1ZU] POST /api/comprar
+api-gateway-1        | 2026-12-03 17:11:09,135 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-03 17:11:09,135 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-03 17:11:09,138 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-03 17:11:09,175 [API-GATEWAY] [REQ-1796317868772-LC1ZU] Stock insuficiente: orden #7 CANCELADA.
