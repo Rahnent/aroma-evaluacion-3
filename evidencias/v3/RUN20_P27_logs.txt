@@ -1,0 +1,39 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN20 (P27)
+Logs filtrados por correlation ID 'RUN20-P27' desde 2026-12-06T15:41:12Z
+
+inventory-service-1  | 2026-12-06 15:41:14,694 [INVENTORY-SERVICE] [RUN20-P27A] Secreto X-Gateway-Secret verificado.
+payments-service-1   | 2026-12-06 15:41:14,715 [PAYMENTS-SERVICE] [RUN20-P27A] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+inventory-service-1  | 2026-12-06 15:41:14,704 [INVENTORY-SERVICE] [RUN20-P27A] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+auth-service-1       | 2026-12-06 15:41:14,596 [AUTH-SERVICE] [RUN20-P27-LOGIN] Intento de login para 'camila@aroma.cl'.
+graphql-gateway-1    | 2026-12-06 15:41:25,462 [GRAPHQL-GATEWAY] [RUN20-P27C] Consultando clients-service para 'cliente_1'...
+auth-service-1       | 2026-12-06 15:41:14,615 [AUTH-SERVICE] [RUN20-P27-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+auth-service-1       | 2026-12-06 15:41:14,679 [AUTH-SERVICE] [RUN20-P27A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+clients-service-1    | 2026-12-06 15:41:25,475 [CLIENTS-SERVICE] [RUN20-P27C] Consultando cliente 'cliente_1' en PostgreSQL.
+api-gateway-1        | 2026-12-06 15:41:14,593 [API-GATEWAY] [RUN20-P27-LOGIN] POST /api/auth/login
+orders-service-1     | 2026-12-06 15:41:14,690 [ORDERS-SERVICE] [RUN20-P27A] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+api-gateway-1        | 2026-12-06 15:41:14,677 [API-GATEWAY] [RUN20-P27A] POST /api/comprar
+auth-service-1       | 2026-12-06 15:41:14,679 [AUTH-SERVICE] [RUN20-P27A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+api-gateway-1        | 2026-12-06 15:41:14,680 [API-GATEWAY] [RUN20-P27A] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 15:41:14,680 [API-GATEWAY] [RUN20-P27A] Solicitando secreto interno a Vault...
+inventory-service-1  | 2026-12-06 15:41:20,224 [INVENTORY-SERVICE] [RUN20-P27-WAIT] Secreto X-Gateway-Secret verificado.
+orders-service-1     | 2026-12-06 15:41:14,727 [ORDERS-SERVICE] [RUN20-P27A] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 15:41:14,682 [API-GATEWAY] [RUN20-P27A] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 15:41:14,729 [API-GATEWAY] [RUN20-P27A] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
+inventory-service-1  | 2026-12-06 15:41:20,230 [INVENTORY-SERVICE] [RUN20-P27-WAIT] [PERSISTENCIA-BD] SELECT inventory 'latte' -> 14.
+auth-service-1       | 2026-12-06 15:41:25,461 [AUTH-SERVICE] [RUN20-P27C] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 15:41:25,461 [AUTH-SERVICE] [RUN20-P27C] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+inventory-service-1  | 2026-12-06 15:41:20,233 [INVENTORY-SERVICE] [RUN20-P27-WAIT] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 15:41:20,240 [INVENTORY-SERVICE] [RUN20-P27-WAIT] [PERSISTENCIA-BD] SELECT inventory 'espresso' -> 20.
+graphql-gateway-1    | 2026-12-06 15:41:25,484 [GRAPHQL-GATEWAY] [RUN20-P27C] Consultando orders-service para 'cliente_1'...
+inventory-service-1  | 2026-12-06 15:41:20,242 [INVENTORY-SERVICE] [RUN20-P27-WAIT] Secreto X-Gateway-Secret verificado.
+graphql-gateway-1    | 2026-12-06 15:41:25,494 [GRAPHQL-GATEWAY] [RUN20-P27C] Agregación GraphQL exitosa para 'cliente_1' (1 pedidos).
+inventory-service-1  | 2026-12-06 15:41:20,248 [INVENTORY-SERVICE] [RUN20-P27-WAIT] [PERSISTENCIA-BD] SELECT inventory 'capuchino' -> 5.
+api-gateway-1        | 2026-12-06 15:41:20,211 [API-GATEWAY] [RUN20-P27-WAIT] GET /api/inventory/productos
+api-gateway-1        | 2026-12-06 15:41:20,211 [API-GATEWAY] [RUN20-P27-WAIT] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 15:41:20,213 [API-GATEWAY] [RUN20-P27-WAIT] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 15:41:21,121 [ORDERS-SERVICE] [RUN20-P27-WAIT] [PERSISTENCIA-BD] SELECT orders ID=1.
+payments-service-1   | 2026-12-06 15:41:21,920 [PAYMENTS-SERVICE] [RUN20-P27-WAIT] [PERSISTENCIA-BD] SELECT payments order_id=1 -> 1 fila(s).
+payments-service-1   | 2026-12-06 15:41:25,391 [PAYMENTS-SERVICE] [RUN20-P27B] [PERSISTENCIA-BD] SELECT payments order_id=1 -> 1 fila(s).
+orders-service-1     | 2026-12-06 15:41:24,561 [ORDERS-SERVICE] [RUN20-P27B] [PERSISTENCIA-BD] SELECT orders ID=1.
+orders-service-1     | 2026-12-06 15:41:25,486 [ORDERS-SERVICE] [RUN20-P27C] [PERSISTENCIA-BD] SELECT orders para client_id='cliente_1'.

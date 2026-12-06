@@ -1,0 +1,19 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN20 (P26, test_cantidad_invalida.ps1)
+Inicio: 2026-12-06 12:41:05 -03:00
+Fin:    2026-12-06 12:41:09 -03:00
+
+
+=== PRUEBA P26: CANTIDAD INVALIDA (0 y -1) (RUN20) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Estado antes (ordenes/pagos/movimientos/stock): 0/0/0/capuchino=5,espresso=20,latte=15
+[PASS] P26A - Cantidad 0 rechazada (400/422) sin orden, pago, movimiento ni cambio de stock (HTTP 400, 
+estado=0/0/0/capuchino=5,espresso=20,latte=15 | CID=RUN20-P26A)
+[PASS] P26B - Cantidad -1 rechazada (400/422) sin orden, pago, movimiento ni cambio de stock (HTTP 400, 
+estado=0/0/0/capuchino=5,espresso=20,latte=15 | CID=RUN20-P26B)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P26 (RUN20): 2 APROBADAS / 0 FALLIDAS ===

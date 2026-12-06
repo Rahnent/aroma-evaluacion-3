@@ -1,0 +1,27 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN20 (P27, test_reinicio_persistencia.ps1)
+Inicio: 2026-12-06 12:41:12 -03:00
+Fin:    2026-12-06 12:41:27 -03:00
+
+
+=== PRUEBA P27: PERSISTENCIA TRAS docker compose restart (RUN20) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Precondicion (ordenes/pagos/stock latte): 0/0/15 (esperado 0/0/15)
+[PASS] P27A - Pedido creado antes del reinicio (HTTP 200, PAGADO) (HTTP 200, Order #1, pago #1 | CID=RUN20-P27A)
+BD antes  orders:   1|cliente_1|latte|3500|PAGADO
+BD antes  payments: 1|1|3500|APROBADO
+1) docker compose restart postgres-db orders-service payments-service inventory-service...
+   codigo de salida de restart: 0
+   gateway listo: True
+BD despues orders:   1|cliente_1|latte|3500|PAGADO
+BD despues payments: 1|1|3500|APROBADO
+[FAIL] P27B - Tras el reinicio la orden y el pago siguen en BD (iguales a antes) y en las APIs de orders/payments 
+(orders HTTP 200 estado=PAGADO, payments HTTP 200 pagos= | CID=RUN20-P27B)
+[FAIL] P27C - Tras el reinicio el cliente ve su pedido con su token (GraphQL) (HTTP 200, pedidos con id=1:  | 
+CID=RUN20-P27C)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P27 (RUN20): 1 APROBADAS / 2 FALLIDAS ===

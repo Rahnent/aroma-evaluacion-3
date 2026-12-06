@@ -1,0 +1,15 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN20 (P26)
+Logs filtrados por correlation ID 'RUN20-P26' desde 2026-12-06T15:41:05Z
+
+auth-service-1  | 2026-12-06 15:41:07,014 [AUTH-SERVICE] [RUN20-P26-LOGIN] Intento de login para 'camila@aroma.cl'.
+auth-service-1  | 2026-12-06 15:41:07,029 [AUTH-SERVICE] [RUN20-P26-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+api-gateway-1   | 2026-12-06 15:41:07,012 [API-GATEWAY] [RUN20-P26-LOGIN] POST /api/auth/login
+api-gateway-1   | 2026-12-06 15:41:07,084 [API-GATEWAY] [RUN20-P26A] POST /api/comprar
+api-gateway-1   | 2026-12-06 15:41:07,087 [API-GATEWAY] [RUN20-P26A] Auth aprobó (client_id=cliente_1).
+api-gateway-1   | 2026-12-06 15:41:07,957 [API-GATEWAY] [RUN20-P26B] POST /api/comprar
+api-gateway-1   | 2026-12-06 15:41:07,959 [API-GATEWAY] [RUN20-P26B] Auth aprobó (client_id=cliente_1).
+auth-service-1  | 2026-12-06 15:41:07,086 [AUTH-SERVICE] [RUN20-P26A] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1  | 2026-12-06 15:41:07,086 [AUTH-SERVICE] [RUN20-P26A] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+auth-service-1  | 2026-12-06 15:41:07,958 [AUTH-SERVICE] [RUN20-P26B] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1  | 2026-12-06 15:41:07,959 [AUTH-SERVICE] [RUN20-P26B] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.

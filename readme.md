@@ -101,6 +101,14 @@ sistema levantado. El Correlation ID de cada prueba es `<RUNxx>-<Pxx>`.
 | `tests\test_fallo_recuperacion.ps1` | P12 (caída de orders-service) | `.\tests\test_fallo_recuperacion.ps1 -RunId RUNxx` |
 | `tests\test_pago_caido_recuperacion.ps1` | P13 (caída de payments-service) | `.\tests\test_pago_caido_recuperacion.ps1 -RunId RUNxx` |
 | `tests\test_v3_identidad_vault.ps1` | P22–P24 (login, roles, caída de Vault) | `.\tests\test_v3_identidad_vault.ps1 -RunId RUNxx` |
+| `tests\test_precio_manipulado.ps1` | P25 (precio manipulado en el body: se ignora, cobra 3500) | `.\tests\test_precio_manipulado.ps1 -RunId RUNxx` |
+| `tests\test_cantidad_invalida.ps1` | P26 (cantidad 0 y -1: 400 sin efectos) | `.\tests\test_cantidad_invalida.ps1 -RunId RUNxx` |
+| `tests\test_reinicio_persistencia.ps1` | P27 (persistencia tras `docker compose restart`) | `.\tests\test_reinicio_persistencia.ps1 -RunId RUNxx` |
+| `tests\test_pago_409.ps1` | P28 (payments directo: idempotencia y 409) | `.\tests\test_pago_409.ps1 -RunId RUNxx` |
+
+P25–P28 se capturan juntas en un solo RunId con
+`.\scripts\capturar_evidencias_p25_p28.ps1 -Tag v3-sistema -RunId RUNxx` (salidas y logs filtrados por
+`<RUNxx>-<Pxx>` en `evidencias\v3\`, con `ENTORNO_<RUNxx>.txt` y `resumen_corridas_<RUNxx>.csv`).
 
 Las pruebas P14–P21 (interfaz en escritorio y en móvil emulado a 375×667 en el navegador, no en un
 dispositivo físico) son manuales y se registran en `evidencias/protocolo_ui_manual.md`. Estado:
@@ -131,7 +139,8 @@ Estado de las ejecuciones registradas:
 - RUN08: 7/7, pero es un **falso positivo** (el reset no se ejecutó). RUN09: 5/7, por un fallo de entorno
   (datos de RUN08 sin borrar). RUN10: 7/7. Las tres corrieron sobre el código de autenticación nuevo
   **antes** de etiquetar `v3-sistema`; se conservan como registro del incidente, no como resultado de v3.
-- RUN11–RUN17: sobre `v3-sistema` (commit 8fa1949), en `evidencias\v3\`:
+- RUN11–RUN17 y RUN20: sobre `v3-sistema` (commit 8fa1949), en `evidencias\v3\` (RUN18–RUN19 son las
+  pruebas manuales de interfaz):
 
   | RUN | Pruebas | Resultado |
   |---|---|---|
@@ -142,6 +151,12 @@ Estado de las ejecuciones registradas:
   | RUN15 | P13 (repetición) | 2/2 |
   | RUN16 | P22–P24 | 7/7 |
   | RUN17 | P22–P24 (repetición) | 7/7 |
+  | RUN20 | P25–P28 | 9/11: P25 2/2, P26 2/2, P27 1/3, P28 4/4 |
+
+  En RUN20 fallaron P27B y P27C. Los logs de esa corrida (`RUN20_P27_logs.txt`) registran 1 pago para la
+  orden y la agregación GraphQL con 1 pedido, y la BD era igual antes y después del reinicio; la causa
+  probable está en la prueba (conteo de un arreglo de un elemento en PowerShell 5.1), **pendiente de
+  confirmar**. El resultado se conserva tal cual; P27 no se considera aprobada.
 
 - Integridad: `evidencias/E10_verificacion_integridad_v3.txt` registra que el código de HEAD no difiere de
   `v3-sistema` (salida vacía de `git diff --stat` excluyendo evidencias, tests, scripts y `.md`). Las
@@ -167,7 +182,8 @@ Estado de las ejecuciones registradas:
 - La autenticación es un doble de prueba (cuentas ficticias, tokens fijos que no expiran ni se firman).
 - Credenciales internas compartidas: todos los servicios usan un único `INTERNAL_SECRET`; no hay
   credenciales diferenciadas por servicio (observación del profesor en la Unidad 2).
-- El 409 de payments (misma clave de idempotencia con datos distintos) no tiene prueba automática.
+- El 409 de payments (misma clave de idempotencia con datos distintos) solo se prueba con una llamada
+  directa a payments (P28, RUN20); no hay prueba a través del gateway.
 - El `docker-compose.yml` no define un volumen para Postgres: los datos sobreviven a `docker compose restart`,
   pero se pierden con `docker compose down` (el contenedor nuevo arranca con la base vacía).
 - Interfaz: el modal de sesión expirada muestra duplicado el texto "Inicia sesión nuevamente"; el modal de

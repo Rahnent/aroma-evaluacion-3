@@ -1,0 +1,19 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN20 (P25)
+Logs filtrados por correlation ID 'RUN20-P25' desde 2026-12-06T15:40:56Z
+
+auth-service-1       | 2026-12-06 15:40:58,039 [AUTH-SERVICE] [RUN20-P25-LOGIN] Intento de login para 'camila@aroma.cl'.
+api-gateway-1        | 2026-12-06 15:40:58,015 [API-GATEWAY] [RUN20-P25-LOGIN] POST /api/auth/login
+auth-service-1       | 2026-12-06 15:40:58,054 [AUTH-SERVICE] [RUN20-P25-LOGIN] Login EXITOSO -> client_id='cliente_1', rol='cliente'.
+payments-service-1   | 2026-12-06 15:40:58,153 [PAYMENTS-SERVICE] [RUN20-P25] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+orders-service-1     | 2026-12-06 15:40:58,120 [ORDERS-SERVICE] [RUN20-P25] [PERSISTENCIA-BD] INSERT orders -> ID=1 estado=PENDIENTE (latte).
+auth-service-1       | 2026-12-06 15:40:58,087 [AUTH-SERVICE] [RUN20-P25] Recibida solicitud de validación de autenticación/autorización antes del enrutamiento.
+auth-service-1       | 2026-12-06 15:40:58,087 [AUTH-SERVICE] [RUN20-P25] Validación APROBADA (client_id: cliente_1, rol: cliente). Se autoriza el enrutamiento.
+inventory-service-1  | 2026-12-06 15:40:58,124 [INVENTORY-SERVICE] [RUN20-P25] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 15:40:58,132 [INVENTORY-SERVICE] [RUN20-P25] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+api-gateway-1        | 2026-12-06 15:40:58,085 [API-GATEWAY] [RUN20-P25] POST /api/comprar
+orders-service-1     | 2026-12-06 15:40:58,163 [ORDERS-SERVICE] [RUN20-P25] [PERSISTENCIA-BD] UPDATE orders ID=1: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 15:40:58,088 [API-GATEWAY] [RUN20-P25] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 15:40:58,088 [API-GATEWAY] [RUN20-P25] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 15:40:58,090 [API-GATEWAY] [RUN20-P25] Secreto obtenido desde Vault (valor oculto).
+api-gateway-1        | 2026-12-06 15:40:58,164 [API-GATEWAY] [RUN20-P25] Flujo completo: Orden #1 PAGADO, pago #1, stock=14.
