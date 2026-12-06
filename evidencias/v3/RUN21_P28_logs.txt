@@ -1,0 +1,8 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN21 (P28)
+Logs filtrados por correlation ID 'RUN21-P28' desde 2026-12-06T16:17:01Z
+
+payments-service-1  | 2026-12-06 16:17:05,666 [PAYMENTS-SERVICE] [RUN21-P28A] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=1, monto=$3500.
+payments-service-1  | 2026-12-06 16:17:09,871 [PAYMENTS-SERVICE] [RUN21-P28B] [IDEMPOTENCIA] Pago ya registrado (ID=1). No se duplica.
+payments-service-1  | 2026-12-06 16:17:12,680 [PAYMENTS-SERVICE] [RUN21-P28C] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).
+payments-service-1  | 2026-12-06 16:17:17,008 [PAYMENTS-SERVICE] [RUN21-P28D] [IDEMPOTENCIA] Clave reutilizada con datos distintos (pago ID=1).

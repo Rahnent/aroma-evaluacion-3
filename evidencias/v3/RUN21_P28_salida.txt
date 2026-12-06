@@ -1,0 +1,24 @@
+Tag: v3-sistema (8fa1949)
+Ejecucion: RUN21 (P28, test_pago_409.ps1)
+Inicio: 2026-12-06 13:17:01 -03:00
+Fin:    2026-12-06 13:17:21 -03:00
+
+
+=== PRUEBA P28: PAYMENTS IDEMPOTENTE Y 409 CON DATOS DISTINTOS (RUN21) ===
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Precondicion (pagos): 0 (esperado 0)
+BD payments (id|clave|order_id|client_id|monto|estado): 1|RUN21-IDEM-P28|1|cliente_1|3500|APROBADO
+[PASS] P28A - Primer pago con clave nueva: 200, duplicado=false, 1 fila (HTTP 200, pago #1 | CID=RUN21-P28A)
+[PASS] P28B - Misma clave y mismos datos: 200 idempotente (duplicado=true, mismo id), sin fila nueva (HTTP 200, 
+duplicado=True, id=1, filas=1 | CID=RUN21-P28B)
+[PASS] P28C - Misma clave con order_id distinto (2): 409, sin fila nueva ni cambios (HTTP 409, filas=1 | 
+CID=RUN21-P28C)
+BD payments al final: 1|RUN21-IDEM-P28|1|cliente_1|3500|APROBADO
+[PASS] P28D - Misma clave con monto distinto (1): 409, sin fila nueva y monto sigue en 3500 (HTTP 409, filas=1 | 
+CID=RUN21-P28D)
+Restaurando base de datos a estado inicial...
+Estado inicial restaurado (latte=15, espresso=20, capuchino=5; orders, payments y movimientos vacios).
+Entorno restaurado con reset_db.ps1.
+
+=== RESUMEN P28 (RUN21): 4 APROBADAS / 0 FALLIDAS ===
