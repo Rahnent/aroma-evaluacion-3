@@ -40,20 +40,23 @@ como `[CID]`. Así se puede seguir la cadena completa de cada operación.
 1. **Auth**: el gateway valida el token con auth-service y obtiene el `client_id`. Sin sesión válida responde 401.
 2. **Validación**: sin `X-Idempotency-Key` o con cantidad ≤ 0 responde 400; un producto desconocido da 404.
    El total se calcula con los precios que guarda el gateway (latte 3500, espresso 2500, capuchino 3200).
-3. **Secreto**: lectura en Vault (503 si falla).
+3. **Secreto**: lectura en Vault. Si falla, el gateway responde 503 **antes** de crear la orden: no queda
+   ningún pedido y el reintento lo crea con normalidad.
 4. **Orden `PENDIENTE`** en orders-service.
 5. **Descuento de stock** en inventory-service. Si no hay stock suficiente, la orden pasa a `CANCELADO`,
    no se cobra y el gateway responde 400.
-6. **Pago** en payments-service. Si falla, la orden queda `PENDIENTE` y el gateway responde 402: se puede
-   reintentar.
+6. **Pago** en payments-service. Si payments no responde (inalcanzable o sin respuesta en el tiempo de
+   espera), el gateway responde 503; si payments responde con un error, el gateway responde 402. En ambos
+   casos la orden queda `PENDIENTE` y el reintento con la misma `X-Idempotency-Key` la reanuda.
 7. **Cierre**: la orden pasa a `PAGADO`.
 
 **Idempotencia.** La misma `X-Idempotency-Key` se usa en orden, descuento y pago. Orders y payments
 guardan esa clave con restricción `UNIQUE` e insertan con `ON CONFLICT DO NOTHING`. Por eso:
 
 - Reintentar una compra ya `PAGADO` devuelve la orden existente (`duplicado: true`) sin cobrar ni descontar otra vez.
-- Reintentar una compra que quedó `PENDIENTE` (por ejemplo, porque cayó el pago o Vault) **reanuda** el flujo
-  desde donde quedó (`reanudado: true`), sin duplicar orden, cobro ni descuento.
+- Reintentar una compra que quedó `PENDIENTE` (por ejemplo, porque cayó el pago) **reanuda** el flujo
+  desde donde quedó (`reanudado: true`), sin duplicar orden, cobro ni descuento. Una caída de Vault no deja
+  órdenes `PENDIENTE`, porque el gateway corta con 503 antes de crear la orden (paso 3).
 - Reintentar una orden `CANCELADO` responde 409: hay que hacer un pedido nuevo con otra clave.
 
 Como `ON CONFLICT DO NOTHING` consume la secuencia de IDs aunque no inserte, pueden aparecer saltos en la
@@ -100,7 +103,10 @@ sistema levantado. El Correlation ID de cada prueba es `<RUNxx>-<Pxx>`.
 | `tests\test_v3_identidad_vault.ps1` | P22–P24 (login, roles, caída de Vault) | `.\tests\test_v3_identidad_vault.ps1 -RunId RUNxx` |
 
 Las pruebas P14–P21 (interfaz en escritorio y en móvil emulado a 375×667 en el navegador, no en un
-dispositivo físico) son manuales y **todavía no se han ejecutado**.
+dispositivo físico) son manuales y se registran en `evidencias/protocolo_ui_manual.md`. Estado:
+
+- RUN18 (escritorio): ejecutada; logs en `evidencias/v3/ui/RUN18_*_logs.txt`.
+- RUN19 (móvil emulado): **pendiente, no ejecutada**.
 
 Las salidas se guardan en `evidencias/`, una por ejecución. Las evidencias anteriores (`v0_linea_base/`,
 `v1_anterior/` y los archivos `E01`–`E09c`) no se borran ni se sobrescriben, y los IDs de RUN no se reutilizan.
@@ -137,6 +143,10 @@ Estado de las ejecuciones registradas:
   | RUN16 | P22–P24 | 7/7 |
   | RUN17 | P22–P24 (repetición) | 7/7 |
 
+- Integridad: `evidencias/E10_verificacion_integridad_v3.txt` registra que el código de HEAD no difiere de
+  `v3-sistema` (salida vacía de `git diff --stat` excluyendo evidencias, tests, scripts y `.md`). Las
+  evidencias de v3 están en `evidencias/v3/` (interfaz manual en `evidencias/v3/ui/`).
+
 ## 5. Autenticación (doble de prueba)
 
 `auth-service` **no es un proveedor de identidad real**; es un doble de prueba declarado:
@@ -154,15 +164,20 @@ Estado de las ejecuciones registradas:
 
 ## 6. Limitaciones conocidas
 
-- La autenticación es un doble de prueba (cuentas ficticias, tokens fijos).
-- Todos los servicios comparten el mismo `INTERNAL_SECRET`: no hay credenciales diferenciadas por servicio
-  (observación del profesor en la Unidad 2).
+- La autenticación es un doble de prueba (cuentas ficticias, tokens fijos que no expiran ni se firman).
+- Credenciales internas compartidas: todos los servicios usan un único `INTERNAL_SECRET`; no hay
+  credenciales diferenciadas por servicio (observación del profesor en la Unidad 2).
+- El 409 de payments (misma clave de idempotencia con datos distintos) no tiene prueba automática.
+- El `docker-compose.yml` no define un volumen para Postgres: los datos sobreviven a `docker compose restart`,
+  pero se pierden con `docker compose down` (el contenedor nuevo arranca con la base vacía).
+- Interfaz: el modal de sesión expirada muestra duplicado el texto "Inicia sesión nuevamente"; el modal de
+  pedido parcial muestra un ícono de X roja; la cabecera queda apretada en móvil a 375 px.
 - El gateway concentra la orquestación de la compra y guarda el catálogo y los precios (observación del
   profesor). Ver ADR-1.
 - El stock reservado por una orden `PENDIENTE` no se libera si el usuario abandona la compra.
 - Payments no verifica que la orden exista ni que el monto coincida; orders confía en el `client_id` que
   le envía el gateway.
-- Vault corre en modo DEV (en memoria, sin sellado real); `vault-init` vuelve a cargar el secreto en cada arranque.
+- Vault corre en modo DEV, en memoria (sin sellado real); `vault-init` vuelve a cargar el secreto en cada arranque.
 - Las pruebas automáticas existen solo en PowerShell (Windows); la interfaz se prueba de forma manual.
 - Puertos publicados solo para pruebas o diagnóstico: 5432, 8001, 8200 y 9000. En un despliegue real no
   deberían publicarse.
@@ -172,6 +187,8 @@ Estado de las ejecuciones registradas:
 ## 7. Decisiones de arquitectura (ADR)
 
 ### ADR-1: La orquestación de la compra vive en el API Gateway
+
+> [PENDIENTE DE CONFIRMAR POR EL EQUIPO]
 
 - **Contexto.** La compra toca tres servicios (orders, inventory, payments) y debe poder reintentarse sin
   efectos duplicados.
@@ -185,6 +202,8 @@ Estado de las ejecuciones registradas:
   de compras dedicado o una saga coreografiada con eventos.
 
 ### ADR-2: No se implementan analítica ni gRPC
+
+> [PENDIENTE DE CONFIRMAR POR EL EQUIPO]
 
 - **Contexto.** Se evaluó agregar un servicio de analítica y comunicación interna por gRPC.
 - **Decisión.** No implementarlos en esta versión.
