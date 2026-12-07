@@ -2,7 +2,7 @@
 
 Sistema de compra de una cafetería, construido con microservicios FastAPI (Python 3.10), PostgreSQL 15,
 HashiCorp Vault y Docker Compose, más un frontend estático servido con nginx. Este documento describe
-solo lo que existe en el repositorio hoy; lo que falta se indica como pendiente o como limitación.
+solo lo que existe en el repositorio hoy.
 
 ## 1. Arquitectura y puertos
 
@@ -118,8 +118,9 @@ Las pruebas P14–P21 (interfaz en escritorio y en móvil emulado a 375×667 en 
 dispositivo físico) son manuales y se registran en `evidencias/protocolo_ui_manual.md`. Estado:
 
 - RUN18 (escritorio): ejecutada sobre `v3-sistema`; logs en `evidencias/v3/ui/RUN18_*_logs.txt`.
-- RUN19 (móvil emulado): **pendiente, no ejecutada**.
-- Sobre `v4-sistema`: **no ejecutadas**. La carpeta del frontend no cambió entre `v3-sistema` y `v4-sistema`.
+- RUN19 (móvil emulado): no ejecutada.
+- Sobre `v4-sistema` se ejecutaron P17, P19 y P20 en escritorio (RUN39); capturas y logs en `evidencias/v4/ui/`.
+  La carpeta del frontend no cambió entre `v3-sistema` y `v4-sistema`.
 
 Las salidas se guardan en `evidencias/`, una por ejecución. Las evidencias anteriores (`v0_linea_base/`,
 `v1_anterior/` y los archivos `E01`–`E09c`) no se borran ni se sobrescriben, y los IDs de RUN no se reutilizan.
@@ -292,8 +293,6 @@ antes una orden real con una compra por el gateway. Por eso P28 de v4 no es idé
 
 ### ADR-1: La orquestación de la compra vive en el API Gateway
 
-> [PENDIENTE DE CONFIRMAR POR EL EQUIPO]
-
 - **Contexto.** La compra toca tres servicios (orders, inventory, payments) y debe poder reintentarse sin
   efectos duplicados.
 - **Decisión.** El api-gateway ejecuta los pasos en orden, con una sola clave de idempotencia compartida.
@@ -306,8 +305,6 @@ antes una orden real con una compra por el gateway. Por eso P28 de v4 no es idé
   de compras dedicado o una saga coreografiada con eventos.
 
 ### ADR-2: No se implementan analítica ni gRPC
-
-> [PENDIENTE DE CONFIRMAR POR EL EQUIPO]
 
 - **Contexto.** Se evaluó agregar un servicio de analítica y comunicación interna por gRPC.
 - **Decisión.** No implementarlos en esta versión.
