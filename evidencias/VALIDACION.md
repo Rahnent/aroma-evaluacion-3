@@ -205,9 +205,3 @@ No hay incidencias de código abiertas que impidan usar el sistema en el entorno
 Los tokens y secretos se enmascaran antes de guardar. Los resultados originales, incluidos los fallos (RUN08, RUN09, RUN20), no se editan.
 Los logs de Docker están en UTC; la hora de Chile es UTC−3.
 
-## 11. Aportes por integrante
-
-| Integrante | Aportes |
-|---|---|
-| Matías Castillo | Ejecutor de RUN18 (interfaz en escritorio). Repositorio y commits de su cuenta. [completar] |
-| Freddy Jeldres | [completar] |
