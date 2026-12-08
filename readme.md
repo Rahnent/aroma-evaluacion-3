@@ -24,6 +24,27 @@ publicados existen **solo para pruebas y diagnóstico**.
 | vault-init | imagen `hashicorp/vault:1.15` | — | Contenedor de un solo uso: en cada arranque carga `INTERNAL_SECRET` en `secret/gateway` (clave `backend_shared_secret`). |
 | postgres-db | imagen `postgres:15-alpine` | 5432 (**solo diagnóstico**) | Base `aroma_db`. Cada servicio crea sus tablas al arrancar (`CREATE TABLE IF NOT EXISTS`). |
 
+```mermaid
+flowchart LR
+  N[Navegador] --> F[frontend :8080]
+  N --> G[api-gateway :8000]
+  N --> Q[graphql-gateway :8002]
+  G --> A[auth-service]
+  G --> V[vault]
+  G --> I[inventory-service]
+  G --> O[orders-service]
+  G --> P[payments-service]
+  P --> O
+  Q --> C[clients-service]
+  Q --> O
+  I --> D[(postgres-db)]
+  O --> D
+  P --> D
+  C --> D
+```
+
+Diagrama simplificado: muestra las llamadas entre servicios descritas en esta sección.
+
 Comunicación interna: el api-gateway obtiene el secreto desde Vault y lo envía en la cabecera
 `X-Gateway-Secret` a inventory, orders y payments. El graphql-gateway lo recibe por variable de entorno, igual que
 payments-service, que lo usa para consultar la orden en orders-service.
@@ -314,3 +335,8 @@ antes una orden real con una compra por el gateway. Por eso P28 de v4 no es idé
   y nuevas pruebas sin un requisito que lo justifique; la analítica no tiene datos ni consumidores definidos.
 - **Consecuencias.** No hay métricas de negocio ni comunicación binaria entre servicios. Si aparecen esos
   requisitos, se revisará esta decisión.
+
+## 8. Uso de IA
+
+Se utilizó un asistente de IA generativa como apoyo en la implementación y en las pruebas. El equipo revisó y
+validó el trabajo y puede explicarlo.
