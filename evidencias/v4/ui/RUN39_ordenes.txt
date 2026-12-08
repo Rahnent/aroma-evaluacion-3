@@ -1,0 +1,17 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN39 (interfaz manual)
+Consultado: 2026-12-06 20:14:52 UTC
+Momento: despues de P20 intento 1 y antes del reintento
+
+ id |  estado   |  cliente  | total 
+----+-----------+-----------+-------
+  2 | PAGADO    | cliente_1 |  3500
+  3 | PAGADO    | cliente_1 |  3200
+  4 | PAGADO    | cliente_1 |  3200
+  5 | PAGADO    | cliente_1 |  3200
+  6 | PAGADO    | cliente_1 |  3200
+  7 | PAGADO    | cliente_1 |  3200
+  8 | CANCELADO | cliente_1 |  3200
+  9 | PENDIENTE | cliente_1 |  2500
+(8 rows)
+

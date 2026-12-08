@@ -1,0 +1,17 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN39 (P17, interfaz manual)
+CID: REQ-1796587899055-QOCJ9
+Extraido: 2026-12-06 20:14:52 UTC
+Servicios: api-gateway, orders-service, payments-service, inventory-service (carpeta backend-api). Horas en UTC, orden cronologico.
+
+api-gateway-1        | 2026-12-06 20:11:39,063 [API-GATEWAY] [REQ-1796587899055-QOCJ9] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:39,067 [API-GATEWAY] [REQ-1796587899055-QOCJ9] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:39,067 [API-GATEWAY] [REQ-1796587899055-QOCJ9] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:39,069 [API-GATEWAY] [REQ-1796587899055-QOCJ9] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:39,081 [ORDERS-SERVICE] [REQ-1796587899055-QOCJ9] [PERSISTENCIA-BD] INSERT orders -> ID=2 estado=PENDIENTE (latte).
+inventory-service-1  | 2026-12-06 20:11:39,087 [INVENTORY-SERVICE] [REQ-1796587899055-QOCJ9] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:39,099 [INVENTORY-SERVICE] [REQ-1796587899055-QOCJ9] [PERSISTENCIA-BD] UPDATE inventory 'latte' -> stock=14.
+orders-service-1     | 2026-12-06 20:11:39,121 [ORDERS-SERVICE] [REQ-1796587899055-QOCJ9] [PERSISTENCIA-BD] SELECT orders ID=2.
+payments-service-1   | 2026-12-06 20:11:39,129 [PAYMENTS-SERVICE] [REQ-1796587899055-QOCJ9] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=2, monto=$3500.
+orders-service-1     | 2026-12-06 20:11:39,144 [ORDERS-SERVICE] [REQ-1796587899055-QOCJ9] [PERSISTENCIA-BD] UPDATE orders ID=2: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:39,145 [API-GATEWAY] [REQ-1796587899055-QOCJ9] Flujo completo: Orden #2 PAGADO, pago #2, stock=14.

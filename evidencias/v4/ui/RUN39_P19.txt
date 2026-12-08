@@ -1,0 +1,69 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN39 (P19, interfaz manual)
+CID: REQ-1796587918316-PYAO2
+Extraido: 2026-12-06 20:14:52 UTC
+Servicios: api-gateway, orders-service, payments-service, inventory-service (carpeta backend-api). Horas en UTC, orden cronologico.
+
+api-gateway-1        | 2026-12-06 20:11:58,325 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,329 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,329 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,331 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,340 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=3 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,345 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:58,357 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=4.
+orders-service-1     | 2026-12-06 20:11:58,377 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] SELECT orders ID=3.
+payments-service-1   | 2026-12-06 20:11:58,385 [PAYMENTS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=3, monto=$3200.
+orders-service-1     | 2026-12-06 20:11:58,398 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=3: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:58,399 [API-GATEWAY] [REQ-1796587918316-PYAO2] Flujo completo: Orden #3 PAGADO, pago #3, stock=4.
+api-gateway-1        | 2026-12-06 20:11:58,405 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,408 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,408 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,410 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,418 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=4 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,423 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:58,433 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=3.
+orders-service-1     | 2026-12-06 20:11:58,452 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] SELECT orders ID=4.
+payments-service-1   | 2026-12-06 20:11:58,460 [PAYMENTS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=4, monto=$3200.
+orders-service-1     | 2026-12-06 20:11:58,473 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=4: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:58,474 [API-GATEWAY] [REQ-1796587918316-PYAO2] Flujo completo: Orden #4 PAGADO, pago #4, stock=3.
+api-gateway-1        | 2026-12-06 20:11:58,482 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,486 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,486 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,489 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,498 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=5 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,503 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:58,514 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=2.
+orders-service-1     | 2026-12-06 20:11:58,533 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] SELECT orders ID=5.
+payments-service-1   | 2026-12-06 20:11:58,540 [PAYMENTS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=5, monto=$3200.
+orders-service-1     | 2026-12-06 20:11:58,553 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=5: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:58,555 [API-GATEWAY] [REQ-1796587918316-PYAO2] Flujo completo: Orden #5 PAGADO, pago #5, stock=2.
+api-gateway-1        | 2026-12-06 20:11:58,565 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,569 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,569 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,571 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,580 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=6 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,584 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:58,596 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=1.
+orders-service-1     | 2026-12-06 20:11:58,613 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] SELECT orders ID=6.
+payments-service-1   | 2026-12-06 20:11:58,620 [PAYMENTS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=6, monto=$3200.
+orders-service-1     | 2026-12-06 20:11:58,632 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=6: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:58,633 [API-GATEWAY] [REQ-1796587918316-PYAO2] Flujo completo: Orden #6 PAGADO, pago #6, stock=1.
+api-gateway-1        | 2026-12-06 20:11:58,638 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,642 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,642 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,643 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,652 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=7 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,655 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:11:58,665 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE inventory 'capuchino' -> stock=0.
+orders-service-1     | 2026-12-06 20:11:58,681 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] SELECT orders ID=7.
+payments-service-1   | 2026-12-06 20:11:58,688 [PAYMENTS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] Pago APROBADO en SANDBOX_LOCAL -> ID=7, monto=$3200.
+orders-service-1     | 2026-12-06 20:11:58,700 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=7: PENDIENTE -> PAGADO.
+api-gateway-1        | 2026-12-06 20:11:58,701 [API-GATEWAY] [REQ-1796587918316-PYAO2] Flujo completo: Orden #7 PAGADO, pago #7, stock=0.
+api-gateway-1        | 2026-12-06 20:11:58,704 [API-GATEWAY] [REQ-1796587918316-PYAO2] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:11:58,707 [API-GATEWAY] [REQ-1796587918316-PYAO2] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:11:58,707 [API-GATEWAY] [REQ-1796587918316-PYAO2] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:11:58,709 [API-GATEWAY] [REQ-1796587918316-PYAO2] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:11:58,716 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] INSERT orders -> ID=8 estado=PENDIENTE (capuchino).
+inventory-service-1  | 2026-12-06 20:11:58,720 [INVENTORY-SERVICE] [REQ-1796587918316-PYAO2] Secreto X-Gateway-Secret verificado.
+orders-service-1     | 2026-12-06 20:11:58,736 [ORDERS-SERVICE] [REQ-1796587918316-PYAO2] [PERSISTENCIA-BD] UPDATE orders ID=8: PENDIENTE -> CANCELADO.
+api-gateway-1        | 2026-12-06 20:11:58,737 [API-GATEWAY] [REQ-1796587918316-PYAO2] Stock insuficiente: orden #8 CANCELADA.

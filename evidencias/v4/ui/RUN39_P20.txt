@@ -1,0 +1,17 @@
+Tag: v4-sistema (41b77c2)
+Ejecucion: RUN39 (P20, intento 1: payments caido, interfaz manual)
+CID: REQ-1796587943811-7XXGB
+Extraido: 2026-12-06 20:14:52 UTC
+Servicios: api-gateway, orders-service, payments-service, inventory-service (carpeta backend-api). Horas en UTC, orden cronologico.
+
+api-gateway-1        | 2026-12-06 20:12:23,819 [API-GATEWAY] [REQ-1796587943811-7XXGB] POST /api/comprar
+api-gateway-1        | 2026-12-06 20:12:23,822 [API-GATEWAY] [REQ-1796587943811-7XXGB] Auth aprobó (client_id=cliente_1).
+api-gateway-1        | 2026-12-06 20:12:23,822 [API-GATEWAY] [REQ-1796587943811-7XXGB] Solicitando secreto interno a Vault...
+api-gateway-1        | 2026-12-06 20:12:23,824 [API-GATEWAY] [REQ-1796587943811-7XXGB] Secreto obtenido desde Vault (valor oculto).
+orders-service-1     | 2026-12-06 20:12:23,835 [ORDERS-SERVICE] [REQ-1796587943811-7XXGB] [PERSISTENCIA-BD] INSERT orders -> ID=9 estado=PENDIENTE (espresso).
+inventory-service-1  | 2026-12-06 20:12:23,840 [INVENTORY-SERVICE] [REQ-1796587943811-7XXGB] Secreto X-Gateway-Secret verificado.
+inventory-service-1  | 2026-12-06 20:12:23,849 [INVENTORY-SERVICE] [REQ-1796587943811-7XXGB] [PERSISTENCIA-BD] UPDATE inventory 'espresso' -> stock=19.
+api-gateway-1        | 2026-12-06 20:12:26,427 [API-GATEWAY] [REQ-1796587943811-7XXGB] pagos no disponible (http://payments-service:9001/api/payments).
+
+=== Intento 2 (reintento) ===
+PENDIENTE: sin CID al momento de la extraccion.
