@@ -340,3 +340,9 @@ antes una orden real con una compra por el gateway. Por eso P28 de v4 no es idé
 
 Se utilizó un asistente de IA generativa como apoyo en la implementación y en las pruebas. El equipo revisó y
 validó el trabajo y puede explicarlo.
+
+## 9. Expediente de validación
+
+El plan, los criterios de aceptación, las fichas de las pruebas P01–P29, la matriz de trazabilidad, los indicadores,
+las conclusiones por requisito, las incidencias, las amenazas a la validez y el índice de evidencias están en
+[`evidencias/VALIDACION.md`](evidencias/VALIDACION.md).
